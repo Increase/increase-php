@@ -162,15 +162,25 @@ enum In: string
 
     case LOAN_DISTRIBUTION_CREATED = 'loan_distribution.created';
 
+    case LOAN_DRAW_CREATED = 'loan_draw.created';
+
+    case LOAN_HOLD_CREATED = 'loan_hold.created';
+
+    case LOAN_HOLD_UPDATED = 'loan_hold.updated';
+
     case LOAN_OBLIGATION_CREATED = 'loan_obligation.created';
 
     case LOAN_OFFER_CREATED = 'loan_offer.created';
 
     case LOAN_OFFER_UPDATED = 'loan_offer.updated';
 
+    case LOAN_PAYMENT_CREATED = 'loan_payment.created';
+
     case LOAN_PURCHASE_OFFER_CREATED = 'loan_purchase_offer.created';
 
     case LOAN_PURCHASE_OFFER_UPDATED = 'loan_purchase_offer.updated';
+
+    case LOAN_STATEMENT_CREATED = 'loan_statement.created';
 
     case LOCKBOX_CREATED = 'lockbox.created';
 

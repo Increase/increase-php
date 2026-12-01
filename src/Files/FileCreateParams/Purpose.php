@@ -48,4 +48,6 @@ enum Purpose: string
     case UNUSUAL_ACTIVITY_REPORT_ATTACHMENT = 'unusual_activity_report_attachment';
 
     case PROOF_OF_AUTHORIZATION_REQUEST_SUBMISSION = 'proof_of_authorization_request_submission';
+
+    case CHECKBOOK_LEADING_PAGES = 'checkbook_leading_pages';
 }

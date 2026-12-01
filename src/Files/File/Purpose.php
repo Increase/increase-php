@@ -74,4 +74,6 @@ enum Purpose: string
     case FUNDING_INSTRUCTIONS = 'funding_instructions';
 
     case HOLD_HARMLESS_LETTER = 'hold_harmless_letter';
+
+    case CHECKBOOK_LEADING_PAGES = 'checkbook_leading_pages';
 }

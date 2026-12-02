@@ -24,6 +24,7 @@ use Increase\PhysicalCards\PhysicalCardCreateParams\Shipment;
  *   cardID: string,
  *   cardholder: Cardholder|CardholderShape,
  *   shipment: Shipment|ShipmentShape,
+ *   companyName?: string|null,
  *   physicalCardProfileID?: string|null,
  * }
  */
@@ -50,6 +51,12 @@ final class PhysicalCardCreateParams implements BaseModel
      */
     #[Required]
     public Shipment $shipment;
+
+    /**
+     * The company name to print on the back of the physical card.
+     */
+    #[Optional('company_name')]
+    public ?string $companyName;
 
     /**
      * The physical card profile to use for this physical card. The latest default physical card profile will be used if not provided.
@@ -91,6 +98,7 @@ final class PhysicalCardCreateParams implements BaseModel
         string $cardID,
         Cardholder|array $cardholder,
         Shipment|array $shipment,
+        ?string $companyName = null,
         ?string $physicalCardProfileID = null,
     ): self {
         $self = new self;
@@ -99,6 +107,7 @@ final class PhysicalCardCreateParams implements BaseModel
         $self['cardholder'] = $cardholder;
         $self['shipment'] = $shipment;
 
+        null !== $companyName && $self['companyName'] = $companyName;
         null !== $physicalCardProfileID && $self['physicalCardProfileID'] = $physicalCardProfileID;
 
         return $self;
@@ -137,6 +146,17 @@ final class PhysicalCardCreateParams implements BaseModel
     {
         $self = clone $this;
         $self['shipment'] = $shipment;
+
+        return $self;
+    }
+
+    /**
+     * The company name to print on the back of the physical card.
+     */
+    public function withCompanyName(string $companyName): self
+    {
+        $self = clone $this;
+        $self['companyName'] = $companyName;
 
         return $self;
     }

@@ -71,6 +71,7 @@ final class PhysicalCardsTest extends TestCase
                 'method' => 'usps',
                 'schedule' => 'next_day',
             ],
+            companyName: 'company_name',
             physicalCardProfileID: 'physical_card_profile_id',
         );
 

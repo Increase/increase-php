@@ -14,6 +14,7 @@ use Increase\Services\Simulations\CardAuthorizationExpirationsService;
 use Increase\Services\Simulations\CardAuthorizationsService;
 use Increase\Services\Simulations\CardBalanceInquiriesService;
 use Increase\Services\Simulations\CardDisputesService;
+use Increase\Services\Simulations\CardFinancialsService;
 use Increase\Services\Simulations\CardFuelConfirmationsService;
 use Increase\Services\Simulations\CardIncrementsService;
 use Increase\Services\Simulations\CardPurchaseSupplementsService;
@@ -70,6 +71,11 @@ final class SimulationsService implements SimulationsContract
      * @api
      */
     public CardBalanceInquiriesService $cardBalanceInquiries;
+
+    /**
+     * @api
+     */
+    public CardFinancialsService $cardFinancials;
 
     /**
      * @api
@@ -246,6 +252,7 @@ final class SimulationsService implements SimulationsContract
         $this->accountRevenuePayments = new AccountRevenuePaymentsService($client);
         $this->cardAuthorizations = new CardAuthorizationsService($client);
         $this->cardBalanceInquiries = new CardBalanceInquiriesService($client);
+        $this->cardFinancials = new CardFinancialsService($client);
         $this->cardAuthorizationExpirations = new CardAuthorizationExpirationsService($client);
         $this->cardSettlements = new CardSettlementsService($client);
         $this->cardReversals = new CardReversalsService($client);

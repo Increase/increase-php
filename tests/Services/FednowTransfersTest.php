@@ -55,14 +55,16 @@ final class FednowTransfersTest extends TestCase
             accountNumber: '987654321',
             creditorAddress: [
                 'city' => 'New York',
+                'country' => 'US',
                 'postalCode' => '10045',
                 'state' => 'NY',
                 'line1' => '33 Liberty Street',
             ],
             debtorAddress: [
                 'city' => 'x',
-                'postalCode' => '21029-9469',
-                'state' => 'xx',
+                'country' => 'x',
+                'postalCode' => 'postal_code',
+                'state' => 'state',
                 'line1' => 'x',
             ],
             externalAccountID: 'external_account_id',

@@ -9,6 +9,7 @@ use Increase\Core\Concerns\SdkModel;
 use Increase\Core\Contracts\BaseModel;
 use Increase\Transactions\Transaction\Source\CardSettlement\PurchaseDetails\Fleet\FuelType;
 use Increase\Transactions\Transaction\Source\CardSettlement\PurchaseDetails\Fleet\FuelUnitOfMeasure;
+use Increase\Transactions\Transaction\Source\CardSettlement\PurchaseDetails\Fleet\NonFuelProductCode;
 use Increase\Transactions\Transaction\Source\CardSettlement\PurchaseDetails\Fleet\PurchaseType;
 use Increase\Transactions\Transaction\Source\CardSettlement\PurchaseDetails\Fleet\ServiceType;
 
@@ -30,6 +31,7 @@ use Increase\Transactions\Transaction\Source\CardSettlement\PurchaseDetails\Flee
  *   netFuelPriceCurrency: string|null,
  *   netNonFuelPriceAmount: int|null,
  *   netNonFuelPriceCurrency: string|null,
+ *   nonFuelProductCodes: list<NonFuelProductCode|value-of<NonFuelProductCode>>|null,
  *   odometerReading: int|null,
  *   purchaseType: null|PurchaseType|value-of<PurchaseType>,
  *   serviceType: null|ServiceType|value-of<ServiceType>,
@@ -130,6 +132,14 @@ final class Fleet implements BaseModel
     public ?string $netNonFuelPriceCurrency;
 
     /**
+     * The non-fuel products and services purchased, as reported by the merchant.
+     *
+     * @var list<value-of<NonFuelProductCode>>|null $nonFuelProductCodes
+     */
+    #[Required('non_fuel_product_codes', list: NonFuelProductCode::class)]
+    public ?array $nonFuelProductCodes;
+
+    /**
      * The odometer reading reported by the merchant.
      */
     #[Required('odometer_reading')]
@@ -177,6 +187,7 @@ final class Fleet implements BaseModel
      *   netFuelPriceCurrency: ...,
      *   netNonFuelPriceAmount: ...,
      *   netNonFuelPriceCurrency: ...,
+     *   nonFuelProductCodes: ...,
      *   odometerReading: ...,
      *   purchaseType: ...,
      *   serviceType: ...,
@@ -202,6 +213,7 @@ final class Fleet implements BaseModel
      *   ->withNetFuelPriceCurrency(...)
      *   ->withNetNonFuelPriceAmount(...)
      *   ->withNetNonFuelPriceCurrency(...)
+     *   ->withNonFuelProductCodes(...)
      *   ->withOdometerReading(...)
      *   ->withPurchaseType(...)
      *   ->withServiceType(...)
@@ -220,6 +232,7 @@ final class Fleet implements BaseModel
      *
      * @param FuelType|value-of<FuelType>|null $fuelType
      * @param FuelUnitOfMeasure|value-of<FuelUnitOfMeasure>|null $fuelUnitOfMeasure
+     * @param list<NonFuelProductCode|value-of<NonFuelProductCode>>|null $nonFuelProductCodes
      * @param PurchaseType|value-of<PurchaseType>|null $purchaseType
      * @param ServiceType|value-of<ServiceType>|null $serviceType
      */
@@ -238,6 +251,7 @@ final class Fleet implements BaseModel
         ?string $netFuelPriceCurrency,
         ?int $netNonFuelPriceAmount,
         ?string $netNonFuelPriceCurrency,
+        ?array $nonFuelProductCodes,
         ?int $odometerReading,
         PurchaseType|string|null $purchaseType,
         ServiceType|string|null $serviceType,
@@ -259,6 +273,7 @@ final class Fleet implements BaseModel
         $self['netFuelPriceCurrency'] = $netFuelPriceCurrency;
         $self['netNonFuelPriceAmount'] = $netNonFuelPriceAmount;
         $self['netNonFuelPriceCurrency'] = $netNonFuelPriceCurrency;
+        $self['nonFuelProductCodes'] = $nonFuelProductCodes;
         $self['odometerReading'] = $odometerReading;
         $self['purchaseType'] = $purchaseType;
         $self['serviceType'] = $serviceType;
@@ -428,6 +443,19 @@ final class Fleet implements BaseModel
     ): self {
         $self = clone $this;
         $self['netNonFuelPriceCurrency'] = $netNonFuelPriceCurrency;
+
+        return $self;
+    }
+
+    /**
+     * The non-fuel products and services purchased, as reported by the merchant.
+     *
+     * @param list<NonFuelProductCode|value-of<NonFuelProductCode>>|null $nonFuelProductCodes
+     */
+    public function withNonFuelProductCodes(?array $nonFuelProductCodes): self
+    {
+        $self = clone $this;
+        $self['nonFuelProductCodes'] = $nonFuelProductCodes;
 
         return $self;
     }

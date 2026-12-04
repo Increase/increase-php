@@ -41,6 +41,8 @@ enum FeeType: string
 
     case VISA_BUSINESS_DEBIT_ACCEPTANCE_FEE = 'visa_business_debit_acceptance_fee';
 
+    case VISA_BUSINESS_CREDIT_ACCEPTANCE_FEE = 'visa_business_credit_acceptance_fee';
+
     case VISA_PURCHASING_ACCEPTANCE_FEE = 'visa_purchasing_acceptance_fee';
 
     case VISA_PURCHASE_DOMESTIC = 'visa_purchase_domestic';

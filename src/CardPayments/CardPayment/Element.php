@@ -106,7 +106,7 @@ final class Element implements BaseModel
     public ?CardDecline $cardDecline;
 
     /**
-     * A Card Financial object. This field will be present in the JSON response if and only if `category` is equal to `card_financial`. Card Financials are card transactions that have cleared and settled. Unlike a Card Settlement, which clears a previous authorization, a Card Financial is authorized and cleared in a single message.
+     * A Card Financial object. This field will be present in the JSON response if and only if `category` is equal to `card_financial`. Card Financials are card transactions that have cleared and settled. Unlike a Card Settlement, which clears a previous authorization, a Card Financial is usually authorized and cleared in a single message. On single-message networks, an acquirer can instead send an authorization followed by a non-declinable advice to complete it. In that case, the Card Financial has an `actioner` of `network` and completes the earlier Card Authorization on the same Card Payment.
      */
     #[Optional('card_financial', nullable: true)]
     public ?CardFinancial $cardFinancial;
@@ -325,7 +325,7 @@ final class Element implements BaseModel
     }
 
     /**
-     * A Card Financial object. This field will be present in the JSON response if and only if `category` is equal to `card_financial`. Card Financials are card transactions that have cleared and settled. Unlike a Card Settlement, which clears a previous authorization, a Card Financial is authorized and cleared in a single message.
+     * A Card Financial object. This field will be present in the JSON response if and only if `category` is equal to `card_financial`. Card Financials are card transactions that have cleared and settled. Unlike a Card Settlement, which clears a previous authorization, a Card Financial is usually authorized and cleared in a single message. On single-message networks, an acquirer can instead send an authorization followed by a non-declinable advice to complete it. In that case, the Card Financial has an `actioner` of `network` and completes the earlier Card Authorization on the same Card Payment.
      *
      * @param CardFinancial|CardFinancialShape|null $cardFinancial
      */

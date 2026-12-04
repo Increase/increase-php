@@ -43,7 +43,7 @@ final class Shipment implements BaseModel
     public string $method;
 
     /**
-     * When this physical card should be produced by the card printer. The default timeline is the day after the card printer receives the order, except for `FEDEX_PRIORITY_OVERNIGHT` cards, which default to `SAME_DAY`. To use faster production methods, please reach out to [support@increase.com](mailto:support@increase.com).
+     * When this physical card should be produced by the card printer. The default timeline is the day after the card printer receives the order for `usps` cards, and the same day for all other shipping methods. To use faster production methods, please reach out to [support@increase.com](mailto:support@increase.com).
      *
      * @var value-of<Schedule>|null $schedule
      */
@@ -120,7 +120,7 @@ final class Shipment implements BaseModel
     }
 
     /**
-     * When this physical card should be produced by the card printer. The default timeline is the day after the card printer receives the order, except for `FEDEX_PRIORITY_OVERNIGHT` cards, which default to `SAME_DAY`. To use faster production methods, please reach out to [support@increase.com](mailto:support@increase.com).
+     * When this physical card should be produced by the card printer. The default timeline is the day after the card printer receives the order for `usps` cards, and the same day for all other shipping methods. To use faster production methods, please reach out to [support@increase.com](mailto:support@increase.com).
      *
      * @param Schedule|value-of<Schedule> $schedule
      */

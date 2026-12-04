@@ -10,6 +10,7 @@ use Increase\Core\Exceptions\APIException;
 use Increase\Core\Util;
 use Increase\LockboxAddresses\LockboxAddress;
 use Increase\LockboxAddresses\LockboxAddressCreateParams;
+use Increase\LockboxAddresses\LockboxAddressCreateParams\State;
 use Increase\LockboxAddresses\LockboxAddressListParams;
 use Increase\LockboxAddresses\LockboxAddressListParams\CreatedAt;
 use Increase\LockboxAddresses\LockboxAddressUpdateParams;
@@ -35,7 +36,9 @@ final class LockboxAddressesRawService implements LockboxAddressesRawContract
      *
      * The Lockbox Address starts with a `pending` status and a null `address`. Shortly after creation, Increase generates the mailing address and the status becomes `active`. You can only create Lockbox Recipients for an `active` Lockbox Address.
      *
-     * @param array{description?: string}|LockboxAddressCreateParams $params
+     * @param array{
+     *   description?: string, state?: State|value-of<State>
+     * }|LockboxAddressCreateParams $params
      * @param RequestOpts|null $requestOptions
      *
      * @return BaseResponse<LockboxAddress>

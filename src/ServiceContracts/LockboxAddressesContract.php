@@ -6,6 +6,7 @@ namespace Increase\ServiceContracts;
 
 use Increase\Core\Exceptions\APIException;
 use Increase\LockboxAddresses\LockboxAddress;
+use Increase\LockboxAddresses\LockboxAddressCreateParams\State;
 use Increase\LockboxAddresses\LockboxAddressListParams\CreatedAt;
 use Increase\LockboxAddresses\LockboxAddressUpdateParams\Status;
 use Increase\Page;
@@ -21,12 +22,16 @@ interface LockboxAddressesContract
      * @api
      *
      * @param string $description the description you choose for the Lockbox Address
+     * @param State|value-of<State> $state The two-letter United States Postal Service (USPS) abbreviation for the state the Lockbox Address should be located in.
+     *
+     * Defaults to `TX`.
      * @param RequestOpts|null $requestOptions
      *
      * @throws APIException
      */
     public function create(
         ?string $description = null,
+        State|string $state = 'TX',
         RequestOptions|array|null $requestOptions = null,
     ): LockboxAddress;
 

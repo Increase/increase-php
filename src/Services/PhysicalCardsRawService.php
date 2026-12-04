@@ -43,6 +43,7 @@ final class PhysicalCardsRawService implements PhysicalCardsRawContract
      *   cardID: string,
      *   cardholder: Cardholder|CardholderShape,
      *   shipment: Shipment|ShipmentShape,
+     *   companyName?: string,
      *   physicalCardProfileID?: string,
      * }|PhysicalCardCreateParams $params
      * @param RequestOpts|null $requestOptions

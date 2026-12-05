@@ -13,6 +13,7 @@ use Increase\Core\Contracts\BaseModel;
  *
  * @phpstan-type CreditorAddressShape = array{
  *   city: string|null,
+ *   country: string|null,
  *   line1: string|null,
  *   postalCode: string|null,
  *   state: string|null,
@@ -30,19 +31,25 @@ final class CreditorAddress implements BaseModel
     public ?string $city;
 
     /**
+     * The ISO 3166, Alpha-2 country code.
+     */
+    #[Required]
+    public ?string $country;
+
+    /**
      * The first line of the address.
      */
     #[Required]
     public ?string $line1;
 
     /**
-     * The ZIP code of the address.
+     * The postal code of the address.
      */
     #[Required('postal_code')]
     public ?string $postalCode;
 
     /**
-     * The address state.
+     * The state, province, or other subdivision of the address.
      */
     #[Required]
     public ?string $state;
@@ -52,7 +59,9 @@ final class CreditorAddress implements BaseModel
      *
      * To enforce required parameters use
      * ```
-     * CreditorAddress::with(city: ..., line1: ..., postalCode: ..., state: ...)
+     * CreditorAddress::with(
+     *   city: ..., country: ..., line1: ..., postalCode: ..., state: ...
+     * )
      * ```
      *
      * Otherwise ensure the following setters are called
@@ -60,6 +69,7 @@ final class CreditorAddress implements BaseModel
      * ```
      * (new CreditorAddress)
      *   ->withCity(...)
+     *   ->withCountry(...)
      *   ->withLine1(...)
      *   ->withPostalCode(...)
      *   ->withState(...)
@@ -77,13 +87,15 @@ final class CreditorAddress implements BaseModel
      */
     public static function with(
         ?string $city,
+        ?string $country,
         ?string $line1,
         ?string $postalCode,
-        ?string $state
+        ?string $state,
     ): self {
         $self = new self;
 
         $self['city'] = $city;
+        $self['country'] = $country;
         $self['line1'] = $line1;
         $self['postalCode'] = $postalCode;
         $self['state'] = $state;
@@ -103,6 +115,17 @@ final class CreditorAddress implements BaseModel
     }
 
     /**
+     * The ISO 3166, Alpha-2 country code.
+     */
+    public function withCountry(?string $country): self
+    {
+        $self = clone $this;
+        $self['country'] = $country;
+
+        return $self;
+    }
+
+    /**
      * The first line of the address.
      */
     public function withLine1(?string $line1): self
@@ -114,7 +137,7 @@ final class CreditorAddress implements BaseModel
     }
 
     /**
-     * The ZIP code of the address.
+     * The postal code of the address.
      */
     public function withPostalCode(?string $postalCode): self
     {
@@ -125,7 +148,7 @@ final class CreditorAddress implements BaseModel
     }
 
     /**
-     * The address state.
+     * The state, province, or other subdivision of the address.
      */
     public function withState(?string $state): self
     {

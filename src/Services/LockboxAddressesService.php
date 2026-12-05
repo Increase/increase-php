@@ -8,6 +8,7 @@ use Increase\Client;
 use Increase\Core\Exceptions\APIException;
 use Increase\Core\Util;
 use Increase\LockboxAddresses\LockboxAddress;
+use Increase\LockboxAddresses\LockboxAddressCreateParams\State;
 use Increase\LockboxAddresses\LockboxAddressListParams\CreatedAt;
 use Increase\LockboxAddresses\LockboxAddressUpdateParams\Status;
 use Increase\Page;
@@ -39,15 +40,21 @@ final class LockboxAddressesService implements LockboxAddressesContract
      * The Lockbox Address starts with a `pending` status and a null `address`. Shortly after creation, Increase generates the mailing address and the status becomes `active`. You can only create Lockbox Recipients for an `active` Lockbox Address.
      *
      * @param string $description the description you choose for the Lockbox Address
+     * @param State|value-of<State> $state The two-letter United States Postal Service (USPS) abbreviation for the state the Lockbox Address should be located in.
+     *
+     * Defaults to `TX`.
      * @param RequestOpts|null $requestOptions
      *
      * @throws APIException
      */
     public function create(
         ?string $description = null,
-        RequestOptions|array|null $requestOptions = null
+        State|string $state = 'TX',
+        RequestOptions|array|null $requestOptions = null,
     ): LockboxAddress {
-        $params = Util::removeNulls(['description' => $description]);
+        $params = Util::removeNulls(
+            ['description' => $description, 'state' => $state]
+        );
 
         // @phpstan-ignore-next-line argument.type
         $response = $this->raw->create(params: $params, requestOptions: $requestOptions);

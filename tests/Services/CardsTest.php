@@ -65,7 +65,7 @@ final class CardsTest extends TestCase
                             [
                                 'interval' => 'all_time',
                                 'settlementAmount' => 0,
-                                'merchantCategoryCodes' => [['code' => 'x']],
+                                'merchantCategoryCodes' => [['code' => '0253']],
                             ],
                         ],
                     ],

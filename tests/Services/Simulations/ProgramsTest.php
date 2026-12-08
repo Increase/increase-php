@@ -44,7 +44,7 @@ final class ProgramsTest extends TestCase
         $result = $this->client->simulations->programs->create(
             name: 'For Benefit Of',
             bank: 'core_bank',
-            lendingMaximumExtendableCredit: 0,
+            lendingMaximumExtendableCredit: 1,
             loanAccountsRequireLoanOffers: true,
             reserveAccountID: 'reserve_account_id',
         );

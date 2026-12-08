@@ -23,6 +23,7 @@ use Increase\PhysicalCards\PhysicalCard\Type;
  *   accountID: string,
  *   cardID: string,
  *   cardholder: Cardholder|CardholderShape,
+ *   companyName: string|null,
  *   createdAt: \DateTimeInterface,
  *   expirationMonth: int,
  *   expirationYear: int,
@@ -61,6 +62,12 @@ final class PhysicalCard implements BaseModel
      */
     #[Required]
     public Cardholder $cardholder;
+
+    /**
+     * The company name printed on the back of the physical card.
+     */
+    #[Required('company_name')]
+    public ?string $companyName;
 
     /**
      * The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date and time at which the Physical Card was created.
@@ -124,6 +131,7 @@ final class PhysicalCard implements BaseModel
      *   accountID: ...,
      *   cardID: ...,
      *   cardholder: ...,
+     *   companyName: ...,
      *   createdAt: ...,
      *   expirationMonth: ...,
      *   expirationYear: ...,
@@ -143,6 +151,7 @@ final class PhysicalCard implements BaseModel
      *   ->withAccountID(...)
      *   ->withCardID(...)
      *   ->withCardholder(...)
+     *   ->withCompanyName(...)
      *   ->withCreatedAt(...)
      *   ->withExpirationMonth(...)
      *   ->withExpirationYear(...)
@@ -173,6 +182,7 @@ final class PhysicalCard implements BaseModel
         string $accountID,
         string $cardID,
         Cardholder|array $cardholder,
+        ?string $companyName,
         \DateTimeInterface $createdAt,
         int $expirationMonth,
         int $expirationYear,
@@ -188,6 +198,7 @@ final class PhysicalCard implements BaseModel
         $self['accountID'] = $accountID;
         $self['cardID'] = $cardID;
         $self['cardholder'] = $cardholder;
+        $self['companyName'] = $companyName;
         $self['createdAt'] = $createdAt;
         $self['expirationMonth'] = $expirationMonth;
         $self['expirationYear'] = $expirationYear;
@@ -242,6 +253,17 @@ final class PhysicalCard implements BaseModel
     {
         $self = clone $this;
         $self['cardholder'] = $cardholder;
+
+        return $self;
+    }
+
+    /**
+     * The company name printed on the back of the physical card.
+     */
+    public function withCompanyName(?string $companyName): self
+    {
+        $self = clone $this;
+        $self['companyName'] = $companyName;
 
         return $self;
     }

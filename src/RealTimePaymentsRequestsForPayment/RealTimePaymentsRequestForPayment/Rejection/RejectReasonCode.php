@@ -47,6 +47,8 @@ enum RejectReasonCode: string
 
     case INSTRUCTED_AGENT_SIGNED_OFF = 'instructed_agent_signed_off';
 
+    case INSTRUCTED_AGENT_SUSPENDED = 'instructed_agent_suspended';
+
     case PROCESSING_ERROR = 'processing_error';
 
     case OTHER = 'other';

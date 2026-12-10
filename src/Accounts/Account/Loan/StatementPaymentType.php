@@ -10,6 +10,4 @@ namespace Increase\Accounts\Account\Loan;
 enum StatementPaymentType: string
 {
     case BALANCE = 'balance';
-
-    case INTEREST_UNTIL_MATURITY = 'interest_until_maturity';
 }

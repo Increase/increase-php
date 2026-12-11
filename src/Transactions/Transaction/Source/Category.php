@@ -93,5 +93,9 @@ enum Category: string
 
     case SEPA_INSTANT_TRANSFER_ACCEPTANCE = 'sepa_instant_transfer_acceptance';
 
+    case LOAN_PURCHASE = 'loan_purchase';
+
+    case LOAN_DISTRIBUTION = 'loan_distribution';
+
     case OTHER = 'other';
 }

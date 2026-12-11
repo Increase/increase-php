@@ -44,6 +44,8 @@ use Increase\Transactions\Transaction\Source\InboundWireTransfer;
 use Increase\Transactions\Transaction\Source\InboundWireTransferReversal;
 use Increase\Transactions\Transaction\Source\InterestPayment;
 use Increase\Transactions\Transaction\Source\InternalSource;
+use Increase\Transactions\Transaction\Source\LoanDistribution;
+use Increase\Transactions\Transaction\Source\LoanPurchase;
 use Increase\Transactions\Transaction\Source\Other;
 use Increase\Transactions\Transaction\Source\RealTimePaymentsTransferAcknowledgement;
 use Increase\Transactions\Transaction\Source\SampleFunds;
@@ -91,6 +93,8 @@ use Increase\Transactions\Transaction\Source\WireTransferIntention;
  * @phpstan-import-type InboundWireTransferReversalShape from \Increase\Transactions\Transaction\Source\InboundWireTransferReversal
  * @phpstan-import-type InterestPaymentShape from \Increase\Transactions\Transaction\Source\InterestPayment
  * @phpstan-import-type InternalSourceShape from \Increase\Transactions\Transaction\Source\InternalSource
+ * @phpstan-import-type LoanDistributionShape from \Increase\Transactions\Transaction\Source\LoanDistribution
+ * @phpstan-import-type LoanPurchaseShape from \Increase\Transactions\Transaction\Source\LoanPurchase
  * @phpstan-import-type OtherShape from \Increase\Transactions\Transaction\Source\Other
  * @phpstan-import-type RealTimePaymentsTransferAcknowledgementShape from \Increase\Transactions\Transaction\Source\RealTimePaymentsTransferAcknowledgement
  * @phpstan-import-type SampleFundsShape from \Increase\Transactions\Transaction\Source\SampleFunds
@@ -137,6 +141,8 @@ use Increase\Transactions\Transaction\Source\WireTransferIntention;
  *   inboundWireTransferReversal?: null|InboundWireTransferReversal|InboundWireTransferReversalShape,
  *   interestPayment?: null|InterestPayment|InterestPaymentShape,
  *   internalSource?: null|InternalSource|InternalSourceShape,
+ *   loanDistribution?: null|LoanDistribution|LoanDistributionShape,
+ *   loanPurchase?: null|LoanPurchase|LoanPurchaseShape,
  *   other?: null|Other|OtherShape,
  *   realTimePaymentsTransferAcknowledgement?: null|RealTimePaymentsTransferAcknowledgement|RealTimePaymentsTransferAcknowledgementShape,
  *   sampleFunds?: null|SampleFunds|SampleFundsShape,
@@ -374,6 +380,18 @@ final class Source implements BaseModel
     public ?InternalSource $internalSource;
 
     /**
+     * A Loan Distribution object. This field will be present in the JSON response if and only if `category` is equal to `loan_distribution`. A Loan Distribution returns collected funds on purchased receivables to the owner of those receivables.
+     */
+    #[Optional('loan_distribution', nullable: true)]
+    public ?LoanDistribution $loanDistribution;
+
+    /**
+     * A Loan Purchase Offer Purchase object. This field will be present in the JSON response if and only if `category` is equal to `loan_purchase`. A Loan Purchase Offer Purchase is created when a Loan Purchase Offer is purchased. Increase moves the funds out of the source Account.
+     */
+    #[Optional('loan_purchase', nullable: true)]
+    public ?LoanPurchase $loanPurchase;
+
+    /**
      * If the category of this Transaction source is equal to `other`, this field will contain an empty object, otherwise it will contain null.
      */
     #[Optional(nullable: true)]
@@ -481,6 +499,8 @@ final class Source implements BaseModel
      * @param InboundWireTransferReversal|InboundWireTransferReversalShape|null $inboundWireTransferReversal
      * @param InterestPayment|InterestPaymentShape|null $interestPayment
      * @param InternalSource|InternalSourceShape|null $internalSource
+     * @param LoanDistribution|LoanDistributionShape|null $loanDistribution
+     * @param LoanPurchase|LoanPurchaseShape|null $loanPurchase
      * @param Other|OtherShape|null $other
      * @param RealTimePaymentsTransferAcknowledgement|RealTimePaymentsTransferAcknowledgementShape|null $realTimePaymentsTransferAcknowledgement
      * @param SampleFunds|SampleFundsShape|null $sampleFunds
@@ -527,6 +547,8 @@ final class Source implements BaseModel
         InboundWireTransferReversal|array|null $inboundWireTransferReversal = null,
         InterestPayment|array|null $interestPayment = null,
         InternalSource|array|null $internalSource = null,
+        LoanDistribution|array|null $loanDistribution = null,
+        LoanPurchase|array|null $loanPurchase = null,
         Other|array|null $other = null,
         RealTimePaymentsTransferAcknowledgement|array|null $realTimePaymentsTransferAcknowledgement = null,
         SampleFunds|array|null $sampleFunds = null,
@@ -575,6 +597,8 @@ final class Source implements BaseModel
         null !== $inboundWireTransferReversal && $self['inboundWireTransferReversal'] = $inboundWireTransferReversal;
         null !== $interestPayment && $self['interestPayment'] = $interestPayment;
         null !== $internalSource && $self['internalSource'] = $internalSource;
+        null !== $loanDistribution && $self['loanDistribution'] = $loanDistribution;
+        null !== $loanPurchase && $self['loanPurchase'] = $loanPurchase;
         null !== $other && $self['other'] = $other;
         null !== $realTimePaymentsTransferAcknowledgement && $self['realTimePaymentsTransferAcknowledgement'] = $realTimePaymentsTransferAcknowledgement;
         null !== $sampleFunds && $self['sampleFunds'] = $sampleFunds;
@@ -1084,6 +1108,34 @@ final class Source implements BaseModel
     ): self {
         $self = clone $this;
         $self['internalSource'] = $internalSource;
+
+        return $self;
+    }
+
+    /**
+     * A Loan Distribution object. This field will be present in the JSON response if and only if `category` is equal to `loan_distribution`. A Loan Distribution returns collected funds on purchased receivables to the owner of those receivables.
+     *
+     * @param LoanDistribution|LoanDistributionShape|null $loanDistribution
+     */
+    public function withLoanDistribution(
+        LoanDistribution|array|null $loanDistribution
+    ): self {
+        $self = clone $this;
+        $self['loanDistribution'] = $loanDistribution;
+
+        return $self;
+    }
+
+    /**
+     * A Loan Purchase Offer Purchase object. This field will be present in the JSON response if and only if `category` is equal to `loan_purchase`. A Loan Purchase Offer Purchase is created when a Loan Purchase Offer is purchased. Increase moves the funds out of the source Account.
+     *
+     * @param LoanPurchase|LoanPurchaseShape|null $loanPurchase
+     */
+    public function withLoanPurchase(
+        LoanPurchase|array|null $loanPurchase
+    ): self {
+        $self = clone $this;
+        $self['loanPurchase'] = $loanPurchase;
 
         return $self;
     }

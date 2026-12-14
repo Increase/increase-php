@@ -12,6 +12,7 @@ use Increase\CheckTransfers\CheckTransfer\Currency;
 use Increase\CheckTransfers\CheckTransfer\FulfillmentMethod;
 use Increase\CheckTransfers\CheckTransfer\Mailing;
 use Increase\CheckTransfers\CheckTransfer\PhysicalCheck;
+use Increase\CheckTransfers\CheckTransfer\ReturnedToSender;
 use Increase\CheckTransfers\CheckTransfer\Status;
 use Increase\CheckTransfers\CheckTransfer\StopPaymentRequest;
 use Increase\CheckTransfers\CheckTransfer\Submission;
@@ -29,6 +30,7 @@ use Increase\Core\Contracts\BaseModel;
  * @phpstan-import-type CreatedByShape from \Increase\CheckTransfers\CheckTransfer\CreatedBy
  * @phpstan-import-type MailingShape from \Increase\CheckTransfers\CheckTransfer\Mailing
  * @phpstan-import-type PhysicalCheckShape from \Increase\CheckTransfers\CheckTransfer\PhysicalCheck
+ * @phpstan-import-type ReturnedToSenderShape from \Increase\CheckTransfers\CheckTransfer\ReturnedToSender
  * @phpstan-import-type StopPaymentRequestShape from \Increase\CheckTransfers\CheckTransfer\StopPaymentRequest
  * @phpstan-import-type SubmissionShape from \Increase\CheckTransfers\CheckTransfer\Submission
  * @phpstan-import-type ThirdPartyShape from \Increase\CheckTransfers\CheckTransfer\ThirdParty
@@ -51,6 +53,7 @@ use Increase\Core\Contracts\BaseModel;
  *   mailing: null|Mailing|MailingShape,
  *   pendingTransactionID: string|null,
  *   physicalCheck: null|PhysicalCheck|PhysicalCheckShape,
+ *   returnedToSender: null|ReturnedToSender|ReturnedToSenderShape,
  *   routingNumber: string,
  *   sourceAccountNumberID: string|null,
  *   status: Status|value-of<Status>,
@@ -175,6 +178,12 @@ final class CheckTransfer implements BaseModel
     public ?PhysicalCheck $physicalCheck;
 
     /**
+     * If the check cannot be delivered and is returned to an Increase-managed return address, this will contain additional details.
+     */
+    #[Required('returned_to_sender')]
+    public ?ReturnedToSender $returnedToSender;
+
+    /**
      * The routing number printed on the check.
      */
     #[Required('routing_number')]
@@ -249,6 +258,7 @@ final class CheckTransfer implements BaseModel
      *   mailing: ...,
      *   pendingTransactionID: ...,
      *   physicalCheck: ...,
+     *   returnedToSender: ...,
      *   routingNumber: ...,
      *   sourceAccountNumberID: ...,
      *   status: ...,
@@ -281,6 +291,7 @@ final class CheckTransfer implements BaseModel
      *   ->withMailing(...)
      *   ->withPendingTransactionID(...)
      *   ->withPhysicalCheck(...)
+     *   ->withReturnedToSender(...)
      *   ->withRoutingNumber(...)
      *   ->withSourceAccountNumberID(...)
      *   ->withStatus(...)
@@ -309,6 +320,7 @@ final class CheckTransfer implements BaseModel
      * @param FulfillmentMethod|value-of<FulfillmentMethod> $fulfillmentMethod
      * @param Mailing|MailingShape|null $mailing
      * @param PhysicalCheck|PhysicalCheckShape|null $physicalCheck
+     * @param ReturnedToSender|ReturnedToSenderShape|null $returnedToSender
      * @param Status|value-of<Status> $status
      * @param StopPaymentRequest|StopPaymentRequestShape|null $stopPaymentRequest
      * @param Submission|SubmissionShape|null $submission
@@ -333,6 +345,7 @@ final class CheckTransfer implements BaseModel
         Mailing|array|null $mailing,
         ?string $pendingTransactionID,
         PhysicalCheck|array|null $physicalCheck,
+        ReturnedToSender|array|null $returnedToSender,
         string $routingNumber,
         ?string $sourceAccountNumberID,
         Status|string $status,
@@ -361,6 +374,7 @@ final class CheckTransfer implements BaseModel
         $self['mailing'] = $mailing;
         $self['pendingTransactionID'] = $pendingTransactionID;
         $self['physicalCheck'] = $physicalCheck;
+        $self['returnedToSender'] = $returnedToSender;
         $self['routingNumber'] = $routingNumber;
         $self['sourceAccountNumberID'] = $sourceAccountNumberID;
         $self['status'] = $status;
@@ -578,6 +592,20 @@ final class CheckTransfer implements BaseModel
     ): self {
         $self = clone $this;
         $self['physicalCheck'] = $physicalCheck;
+
+        return $self;
+    }
+
+    /**
+     * If the check cannot be delivered and is returned to an Increase-managed return address, this will contain additional details.
+     *
+     * @param ReturnedToSender|ReturnedToSenderShape|null $returnedToSender
+     */
+    public function withReturnedToSender(
+        ReturnedToSender|array|null $returnedToSender
+    ): self {
+        $self = clone $this;
+        $self['returnedToSender'] = $returnedToSender;
 
         return $self;
     }

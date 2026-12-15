@@ -12,4 +12,6 @@ enum DeliveryIssue: string
     case DELAYED = 'delayed';
 
     case DELIVERED_TO_WRONG_LOCATION = 'delivered_to_wrong_location';
+
+    case NEVER_DELIVERED = 'never_delivered';
 }

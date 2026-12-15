@@ -40,13 +40,13 @@ final class CardRevenuePayment implements BaseModel
     public string $currency;
 
     /**
-     * The end of the period for which this transaction paid interest.
+     * The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) time of the end of the period this payment covers. The period runs up to, but not including, this time, which is midnight UTC on the first of the following month.
      */
     #[Required('period_end')]
     public \DateTimeInterface $periodEnd;
 
     /**
-     * The start of the period for which this transaction paid interest.
+     * The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) time of the start of the period this payment covers. Periods are calendar months in UTC, so this is midnight UTC on the first of the month.
      */
     #[Required('period_start')]
     public \DateTimeInterface $periodStart;
@@ -137,7 +137,7 @@ final class CardRevenuePayment implements BaseModel
     }
 
     /**
-     * The end of the period for which this transaction paid interest.
+     * The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) time of the end of the period this payment covers. The period runs up to, but not including, this time, which is midnight UTC on the first of the following month.
      */
     public function withPeriodEnd(\DateTimeInterface $periodEnd): self
     {
@@ -148,7 +148,7 @@ final class CardRevenuePayment implements BaseModel
     }
 
     /**
-     * The start of the period for which this transaction paid interest.
+     * The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) time of the start of the period this payment covers. Periods are calendar months in UTC, so this is midnight UTC on the first of the month.
      */
     public function withPeriodStart(\DateTimeInterface $periodStart): self
     {

@@ -20,4 +20,6 @@ enum State: string
     case DC = 'DC';
 
     case IN = 'IN';
+
+    case NC = 'NC';
 }

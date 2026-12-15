@@ -35,6 +35,8 @@ enum RejectReasonCode: string
 
     case TIMEOUT = 'timeout';
 
+    case INSTRUCTED_AGENT_SIGNED_OFF = 'instructed_agent_signed_off';
+
     case PROCESSING_ERROR = 'processing_error';
 
     case OTHER = 'other';

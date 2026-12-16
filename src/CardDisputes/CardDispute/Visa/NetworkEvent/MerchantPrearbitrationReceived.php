@@ -18,7 +18,7 @@ use Increase\Core\Concerns\SdkModel;
 use Increase\Core\Contracts\BaseModel;
 
 /**
- * A Card Dispute Merchant Pre-Arbitration Received Visa Network Event object. This field will be present in the JSON response if and only if `category` is equal to `merchant_prearbitration_received`. Contains the details specific to a merchant prearbitration received Visa Card Dispute Network Event, which represents that the merchant has issued a prearbitration request in the user's favor.
+ * A Card Dispute Merchant Pre-Arbitration Received Visa Network Event object. This field will be present in the JSON response if and only if `category` is equal to `merchant_prearbitration_received`. Contains the details specific to a merchant prearbitration received Visa Card Dispute Network Event, which represents that the merchant has issued a prearbitration request.
  *
  * @phpstan-import-type CardholderNoLongerDisputesShape from \Increase\CardDisputes\CardDispute\Visa\NetworkEvent\MerchantPrearbitrationReceived\CardholderNoLongerDisputes
  * @phpstan-import-type CompellingEvidenceShape from \Increase\CardDisputes\CardDispute\Visa\NetworkEvent\MerchantPrearbitrationReceived\CompellingEvidence
@@ -95,7 +95,7 @@ final class MerchantPrearbitrationReceived implements BaseModel
     public ?PriorUndisputedNonFraudTransactions $priorUndisputedNonFraudTransactions;
 
     /**
-     * The reason the merchant re-presented the dispute.
+     * The reason the merchant issued a pre-arbitration request.
      *
      * @var value-of<Reason> $reason
      */
@@ -294,7 +294,7 @@ final class MerchantPrearbitrationReceived implements BaseModel
     }
 
     /**
-     * The reason the merchant re-presented the dispute.
+     * The reason the merchant issued a pre-arbitration request.
      *
      * @param Reason|value-of<Reason> $reason
      */

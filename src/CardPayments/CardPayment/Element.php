@@ -148,7 +148,7 @@ final class Element implements BaseModel
     public ?CardValidation $cardValidation;
 
     /**
-     * If the category of this Transaction source is equal to `other`, this field will contain an empty object, otherwise it will contain null.
+     * If the category of this object is equal to `other`, this field will contain an empty object, otherwise it will contain null.
      */
     #[Optional(nullable: true)]
     public ?Other $other;
@@ -422,7 +422,7 @@ final class Element implements BaseModel
     }
 
     /**
-     * If the category of this Transaction source is equal to `other`, this field will contain an empty object, otherwise it will contain null.
+     * If the category of this object is equal to `other`, this field will contain an empty object, otherwise it will contain null.
      *
      * @param Other|OtherShape|null $other
      */

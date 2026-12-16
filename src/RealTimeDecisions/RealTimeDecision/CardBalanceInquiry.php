@@ -52,7 +52,7 @@ final class CardBalanceInquiry implements BaseModel
     use SdkModel;
 
     /**
-     * The identifier of the Account the authorization will debit.
+     * The identifier of the Account the card belongs to.
      */
     #[Required('account_id')]
     public string $accountID;
@@ -70,13 +70,13 @@ final class CardBalanceInquiry implements BaseModel
     public ?Approval $approval;
 
     /**
-     * The identifier of the Card that is being authorized.
+     * The identifier of the Card whose balance is being inquired.
      */
     #[Required('card_id')]
     public string $cardID;
 
     /**
-     * Whether or not the authorization was approved.
+     * Whether or not the balance inquiry was approved.
      *
      * @var value-of<Decision>|null $decision
      */
@@ -162,7 +162,7 @@ final class CardBalanceInquiry implements BaseModel
     public ?string $terminalID;
 
     /**
-     * The identifier of the Card Payment this authorization will belong to. Available in the API once the card authorization has completed.
+     * The identifier of the Card Payment this balance inquiry will belong to. Available in the API once the balance inquiry has completed.
      */
     #[Required('upcoming_card_payment_id')]
     public string $upcomingCardPaymentID;
@@ -294,7 +294,7 @@ final class CardBalanceInquiry implements BaseModel
     }
 
     /**
-     * The identifier of the Account the authorization will debit.
+     * The identifier of the Account the card belongs to.
      */
     public function withAccountID(string $accountID): self
     {
@@ -332,7 +332,7 @@ final class CardBalanceInquiry implements BaseModel
     }
 
     /**
-     * The identifier of the Card that is being authorized.
+     * The identifier of the Card whose balance is being inquired.
      */
     public function withCardID(string $cardID): self
     {
@@ -343,7 +343,7 @@ final class CardBalanceInquiry implements BaseModel
     }
 
     /**
-     * Whether or not the authorization was approved.
+     * Whether or not the balance inquiry was approved.
      *
      * @param Decision|value-of<Decision>|null $decision
      */
@@ -506,7 +506,7 @@ final class CardBalanceInquiry implements BaseModel
     }
 
     /**
-     * The identifier of the Card Payment this authorization will belong to. Available in the API once the card authorization has completed.
+     * The identifier of the Card Payment this balance inquiry will belong to. Available in the API once the balance inquiry has completed.
      */
     public function withUpcomingCardPaymentID(
         string $upcomingCardPaymentID

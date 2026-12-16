@@ -34,7 +34,7 @@ final class ACHTransferReturn implements BaseModel
     public ?string $addendaInformation;
 
     /**
-     * The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date and time at which the transfer was created.
+     * The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date and time at which the return was created.
      */
     #[Required('created_at')]
     public \DateTimeInterface $createdAt;
@@ -146,7 +146,7 @@ final class ACHTransferReturn implements BaseModel
     }
 
     /**
-     * The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date and time at which the transfer was created.
+     * The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date and time at which the return was created.
      */
     public function withCreatedAt(\DateTimeInterface $createdAt): self
     {

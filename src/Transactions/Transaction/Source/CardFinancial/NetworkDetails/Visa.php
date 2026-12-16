@@ -8,6 +8,7 @@ use Increase\Core\Attributes\Required;
 use Increase\Core\Concerns\SdkModel;
 use Increase\Core\Contracts\BaseModel;
 use Increase\Transactions\Transaction\Source\CardFinancial\NetworkDetails\Visa\ElectronicCommerceIndicator;
+use Increase\Transactions\Transaction\Source\CardFinancial\NetworkDetails\Visa\Fleet;
 use Increase\Transactions\Transaction\Source\CardFinancial\NetworkDetails\Visa\PointOfServiceEntryMode;
 use Increase\Transactions\Transaction\Source\CardFinancial\NetworkDetails\Visa\StandInProcessingReason;
 use Increase\Transactions\Transaction\Source\CardFinancial\NetworkDetails\Visa\TerminalEntryCapability;
@@ -15,8 +16,11 @@ use Increase\Transactions\Transaction\Source\CardFinancial\NetworkDetails\Visa\T
 /**
  * Fields specific to the `visa` network.
  *
+ * @phpstan-import-type FleetShape from \Increase\Transactions\Transaction\Source\CardFinancial\NetworkDetails\Visa\Fleet
+ *
  * @phpstan-type VisaShape = array{
  *   electronicCommerceIndicator: null|ElectronicCommerceIndicator|value-of<ElectronicCommerceIndicator>,
+ *   fleet: null|Fleet|FleetShape,
  *   pointOfServiceEntryMode: null|PointOfServiceEntryMode|value-of<PointOfServiceEntryMode>,
  *   standInProcessingReason: null|StandInProcessingReason|value-of<StandInProcessingReason>,
  *   terminalEntryCapability: null|TerminalEntryCapability|value-of<TerminalEntryCapability>,
@@ -37,6 +41,12 @@ final class Visa implements BaseModel
         enum: ElectronicCommerceIndicator::class
     )]
     public ?string $electronicCommerceIndicator;
+
+    /**
+     * Fleet details reported by the merchant with the authorization request. The quantity and type of fuel are not known until fueling completes and are reported on the Card Fuel Confirmation and Card Settlement.
+     */
+    #[Required]
+    public ?Fleet $fleet;
 
     /**
      * The method used to enter the cardholder's primary account number and card expiration date.
@@ -75,6 +85,7 @@ final class Visa implements BaseModel
      * ```
      * Visa::with(
      *   electronicCommerceIndicator: ...,
+     *   fleet: ...,
      *   pointOfServiceEntryMode: ...,
      *   standInProcessingReason: ...,
      *   terminalEntryCapability: ...,
@@ -86,6 +97,7 @@ final class Visa implements BaseModel
      * ```
      * (new Visa)
      *   ->withElectronicCommerceIndicator(...)
+     *   ->withFleet(...)
      *   ->withPointOfServiceEntryMode(...)
      *   ->withStandInProcessingReason(...)
      *   ->withTerminalEntryCapability(...)
@@ -102,12 +114,14 @@ final class Visa implements BaseModel
      * You must use named parameters to construct any parameters with a default value.
      *
      * @param ElectronicCommerceIndicator|value-of<ElectronicCommerceIndicator>|null $electronicCommerceIndicator
+     * @param Fleet|FleetShape|null $fleet
      * @param PointOfServiceEntryMode|value-of<PointOfServiceEntryMode>|null $pointOfServiceEntryMode
      * @param StandInProcessingReason|value-of<StandInProcessingReason>|null $standInProcessingReason
      * @param TerminalEntryCapability|value-of<TerminalEntryCapability>|null $terminalEntryCapability
      */
     public static function with(
         ElectronicCommerceIndicator|string|null $electronicCommerceIndicator,
+        Fleet|array|null $fleet,
         PointOfServiceEntryMode|string|null $pointOfServiceEntryMode,
         StandInProcessingReason|string|null $standInProcessingReason,
         TerminalEntryCapability|string|null $terminalEntryCapability,
@@ -115,6 +129,7 @@ final class Visa implements BaseModel
         $self = new self;
 
         $self['electronicCommerceIndicator'] = $electronicCommerceIndicator;
+        $self['fleet'] = $fleet;
         $self['pointOfServiceEntryMode'] = $pointOfServiceEntryMode;
         $self['standInProcessingReason'] = $standInProcessingReason;
         $self['terminalEntryCapability'] = $terminalEntryCapability;
@@ -132,6 +147,19 @@ final class Visa implements BaseModel
     ): self {
         $self = clone $this;
         $self['electronicCommerceIndicator'] = $electronicCommerceIndicator;
+
+        return $self;
+    }
+
+    /**
+     * Fleet details reported by the merchant with the authorization request. The quantity and type of fuel are not known until fueling completes and are reported on the Card Fuel Confirmation and Card Settlement.
+     *
+     * @param Fleet|FleetShape|null $fleet
+     */
+    public function withFleet(Fleet|array|null $fleet): self
+    {
+        $self = clone $this;
+        $self['fleet'] = $fleet;
 
         return $self;
     }

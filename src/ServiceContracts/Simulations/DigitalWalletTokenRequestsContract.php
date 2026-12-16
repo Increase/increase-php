@@ -16,7 +16,7 @@ interface DigitalWalletTokenRequestsContract
     /**
      * @api
      *
-     * @param string $cardID the identifier of the Card to be authorized
+     * @param string $cardID the identifier of the Card to be added to a digital wallet
      * @param RequestOpts|null $requestOptions
      *
      * @throws APIException

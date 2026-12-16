@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Increase\CardDisputes\CardDispute\Visa\NetworkEvent;
 
 /**
- * The category of the user submission. We may add additional possible values for this enum over time; your application should be able to handle such additions gracefully.
+ * The category of the Visa Card Dispute Network Event. We may add additional possible values for this enum over time; your application should be able to handle such additions gracefully.
  */
 enum Category: string
 {

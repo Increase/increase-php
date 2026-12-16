@@ -36,7 +36,7 @@ final class CardAuthenticationsService implements CardAuthenticationsContract
      *
      * Simulates a Card Authentication attempt on a [Card](#cards). The attempt always results in a [Card Payment](#card_payments) being created, either with a status that allows further action or a terminal failed status.
      *
-     * @param string $cardID the identifier of the Card to be authorized
+     * @param string $cardID the identifier of the Card to be authenticated
      * @param Category|value-of<Category> $category the category of the card authentication attempt
      * @param DeviceChannel|value-of<DeviceChannel> $deviceChannel the device channel of the card authentication attempt
      * @param string $merchantAcceptorID the merchant identifier (commonly abbreviated as MID) of the merchant the card is transacting with

@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Increase\CardPayments\CardPayment\Element\CardReversal\SchemeFee;
 
 /**
- * The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee reimbursement.
+ * The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's currency.
  */
 enum Currency: string
 {

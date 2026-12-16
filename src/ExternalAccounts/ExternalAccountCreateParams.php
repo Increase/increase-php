@@ -38,7 +38,7 @@ final class ExternalAccountCreateParams implements BaseModel
     public string $accountNumber;
 
     /**
-     * The name you choose for the Account.
+     * The description you choose to give the external account.
      */
     #[Required]
     public string $description;
@@ -130,7 +130,7 @@ final class ExternalAccountCreateParams implements BaseModel
     }
 
     /**
-     * The name you choose for the Account.
+     * The description you choose to give the external account.
      */
     public function withDescription(string $description): self
     {

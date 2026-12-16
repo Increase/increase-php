@@ -23,7 +23,7 @@ final class DigitalWalletTokenRequestCreateParams implements BaseModel
     use SdkParams;
 
     /**
-     * The identifier of the Card to be authorized.
+     * The identifier of the Card to be added to a digital wallet.
      */
     #[Required('card_id')]
     public string $cardID;
@@ -62,7 +62,7 @@ final class DigitalWalletTokenRequestCreateParams implements BaseModel
     }
 
     /**
-     * The identifier of the Card to be authorized.
+     * The identifier of the Card to be added to a digital wallet.
      */
     public function withCardID(string $cardID): self
     {

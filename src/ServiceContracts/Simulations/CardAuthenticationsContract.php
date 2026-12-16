@@ -18,7 +18,7 @@ interface CardAuthenticationsContract
     /**
      * @api
      *
-     * @param string $cardID the identifier of the Card to be authorized
+     * @param string $cardID the identifier of the Card to be authenticated
      * @param Category|value-of<Category> $category the category of the card authentication attempt
      * @param DeviceChannel|value-of<DeviceChannel> $deviceChannel the device channel of the card authentication attempt
      * @param string $merchantAcceptorID the merchant identifier (commonly abbreviated as MID) of the merchant the card is transacting with

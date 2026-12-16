@@ -57,7 +57,7 @@ final class ProgramCreateParams implements BaseModel
     public ?bool $loanAccountsRequireLoanOffers;
 
     /**
-     * The identifier of the Account the Program should be added to.
+     * The identifier of the Account to use as the Program's reserve account.
      */
     #[Optional('reserve_account_id')]
     public ?string $reserveAccountID;
@@ -156,7 +156,7 @@ final class ProgramCreateParams implements BaseModel
     }
 
     /**
-     * The identifier of the Account the Program should be added to.
+     * The identifier of the Account to use as the Program's reserve account.
      */
     public function withReserveAccountID(string $reserveAccountID): self
     {

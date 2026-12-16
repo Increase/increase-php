@@ -28,7 +28,7 @@ interface InboundWireDrawdownRequestsContract
      * @param string $debtorAccountNumber the debtor's account number
      * @param string $debtorAddressLine1 a free-form address field set by the sender representing the first line of the debtor's address
      * @param string $debtorAddressLine2 a free-form address field set by the sender representing the second line of the debtor's address
-     * @param string $debtorAddressLine3 a free-form address field set by the sender
+     * @param string $debtorAddressLine3 a free-form address field set by the sender representing the third line of the debtor's address
      * @param string $debtorName a free-form name field set by the sender representing the debtor's name
      * @param string $debtorRoutingNumber the debtor's routing number
      * @param string $endToEndIdentification a free-form reference string set by the sender, to help identify the transfer

@@ -27,7 +27,7 @@ final class AccountTransferIntention implements BaseModel
     use SdkModel;
 
     /**
-     * The pending amount in the minor unit of the transaction's currency. For dollars, for example, this is cents.
+     * The amount in the minor unit of the transaction's currency. For dollars, for example, this is cents.
      */
     #[Required]
     public int $amount;
@@ -59,7 +59,7 @@ final class AccountTransferIntention implements BaseModel
     public string $sourceAccountID;
 
     /**
-     * The identifier of the Account Transfer that led to this Pending Transaction.
+     * The identifier of the Account Transfer that led to this Transaction.
      */
     #[Required('transfer_id')]
     public string $transferID;
@@ -124,7 +124,7 @@ final class AccountTransferIntention implements BaseModel
     }
 
     /**
-     * The pending amount in the minor unit of the transaction's currency. For dollars, for example, this is cents.
+     * The amount in the minor unit of the transaction's currency. For dollars, for example, this is cents.
      */
     public function withAmount(int $amount): self
     {
@@ -181,7 +181,7 @@ final class AccountTransferIntention implements BaseModel
     }
 
     /**
-     * The identifier of the Account Transfer that led to this Pending Transaction.
+     * The identifier of the Account Transfer that led to this Transaction.
      */
     public function withTransferID(string $transferID): self
     {

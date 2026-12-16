@@ -35,7 +35,7 @@ final class CardAuthenticationCreateParams implements BaseModel
     use SdkParams;
 
     /**
-     * The identifier of the Card to be authorized.
+     * The identifier of the Card to be authenticated.
      */
     #[Required('card_id')]
     public string $cardID;
@@ -139,7 +139,7 @@ final class CardAuthenticationCreateParams implements BaseModel
     }
 
     /**
-     * The identifier of the Card to be authorized.
+     * The identifier of the Card to be authenticated.
      */
     public function withCardID(string $cardID): self
     {

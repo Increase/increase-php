@@ -142,6 +142,8 @@ use Increase\Transactions\Transaction\Source\WireTransferIntention;
  *   interestPayment?: null|InterestPayment|InterestPaymentShape,
  *   internalSource?: null|InternalSource|InternalSourceShape,
  *   loanDistribution?: null|LoanDistribution|LoanDistributionShape,
+ *   loanDraw?: array<string,mixed>|null,
+ *   loanPayment?: array<string,mixed>|null,
  *   loanPurchase?: null|LoanPurchase|LoanPurchaseShape,
  *   other?: null|Other|OtherShape,
  *   realTimePaymentsTransferAcknowledgement?: null|RealTimePaymentsTransferAcknowledgement|RealTimePaymentsTransferAcknowledgementShape,
@@ -386,13 +388,29 @@ final class Source implements BaseModel
     public ?LoanDistribution $loanDistribution;
 
     /**
+     * A Loan Draw Account Settlement object. This field will be present in the JSON response if and only if `category` is equal to `loan_draw`. A Loan Draw Account Settlement is created when a Loan Draw deposits funds into an Account.
+     *
+     * @var array<string,mixed>|null $loanDraw
+     */
+    #[Optional('loan_draw', map: 'mixed', nullable: true)]
+    public ?array $loanDraw;
+
+    /**
+     * A Loan Payment Account Settlement object. This field will be present in the JSON response if and only if `category` is equal to `loan_payment`. A Loan Payment Account Settlement is created when a Loan Payment moves funds out of an Account.
+     *
+     * @var array<string,mixed>|null $loanPayment
+     */
+    #[Optional('loan_payment', map: 'mixed', nullable: true)]
+    public ?array $loanPayment;
+
+    /**
      * A Loan Purchase Offer Purchase object. This field will be present in the JSON response if and only if `category` is equal to `loan_purchase`. A Loan Purchase Offer Purchase is created when a Loan Purchase Offer is purchased. Increase moves the funds out of the source Account.
      */
     #[Optional('loan_purchase', nullable: true)]
     public ?LoanPurchase $loanPurchase;
 
     /**
-     * If the category of this Transaction source is equal to `other`, this field will contain an empty object, otherwise it will contain null.
+     * If the category of this object is equal to `other`, this field will contain an empty object, otherwise it will contain null.
      */
     #[Optional(nullable: true)]
     public ?Other $other;
@@ -500,6 +518,8 @@ final class Source implements BaseModel
      * @param InterestPayment|InterestPaymentShape|null $interestPayment
      * @param InternalSource|InternalSourceShape|null $internalSource
      * @param LoanDistribution|LoanDistributionShape|null $loanDistribution
+     * @param array<string,mixed>|null $loanDraw
+     * @param array<string,mixed>|null $loanPayment
      * @param LoanPurchase|LoanPurchaseShape|null $loanPurchase
      * @param Other|OtherShape|null $other
      * @param RealTimePaymentsTransferAcknowledgement|RealTimePaymentsTransferAcknowledgementShape|null $realTimePaymentsTransferAcknowledgement
@@ -548,6 +568,8 @@ final class Source implements BaseModel
         InterestPayment|array|null $interestPayment = null,
         InternalSource|array|null $internalSource = null,
         LoanDistribution|array|null $loanDistribution = null,
+        ?array $loanDraw = null,
+        ?array $loanPayment = null,
         LoanPurchase|array|null $loanPurchase = null,
         Other|array|null $other = null,
         RealTimePaymentsTransferAcknowledgement|array|null $realTimePaymentsTransferAcknowledgement = null,
@@ -598,6 +620,8 @@ final class Source implements BaseModel
         null !== $interestPayment && $self['interestPayment'] = $interestPayment;
         null !== $internalSource && $self['internalSource'] = $internalSource;
         null !== $loanDistribution && $self['loanDistribution'] = $loanDistribution;
+        null !== $loanDraw && $self['loanDraw'] = $loanDraw;
+        null !== $loanPayment && $self['loanPayment'] = $loanPayment;
         null !== $loanPurchase && $self['loanPurchase'] = $loanPurchase;
         null !== $other && $self['other'] = $other;
         null !== $realTimePaymentsTransferAcknowledgement && $self['realTimePaymentsTransferAcknowledgement'] = $realTimePaymentsTransferAcknowledgement;
@@ -1127,6 +1151,32 @@ final class Source implements BaseModel
     }
 
     /**
+     * A Loan Draw Account Settlement object. This field will be present in the JSON response if and only if `category` is equal to `loan_draw`. A Loan Draw Account Settlement is created when a Loan Draw deposits funds into an Account.
+     *
+     * @param array<string,mixed>|null $loanDraw
+     */
+    public function withLoanDraw(?array $loanDraw): self
+    {
+        $self = clone $this;
+        $self['loanDraw'] = $loanDraw;
+
+        return $self;
+    }
+
+    /**
+     * A Loan Payment Account Settlement object. This field will be present in the JSON response if and only if `category` is equal to `loan_payment`. A Loan Payment Account Settlement is created when a Loan Payment moves funds out of an Account.
+     *
+     * @param array<string,mixed>|null $loanPayment
+     */
+    public function withLoanPayment(?array $loanPayment): self
+    {
+        $self = clone $this;
+        $self['loanPayment'] = $loanPayment;
+
+        return $self;
+    }
+
+    /**
      * A Loan Purchase Offer Purchase object. This field will be present in the JSON response if and only if `category` is equal to `loan_purchase`. A Loan Purchase Offer Purchase is created when a Loan Purchase Offer is purchased. Increase moves the funds out of the source Account.
      *
      * @param LoanPurchase|LoanPurchaseShape|null $loanPurchase
@@ -1141,7 +1191,7 @@ final class Source implements BaseModel
     }
 
     /**
-     * If the category of this Transaction source is equal to `other`, this field will contain an empty object, otherwise it will contain null.
+     * If the category of this object is equal to `other`, this field will contain an empty object, otherwise it will contain null.
      *
      * @param Other|OtherShape|null $other
      */

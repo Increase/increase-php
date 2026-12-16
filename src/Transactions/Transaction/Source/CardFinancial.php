@@ -84,7 +84,7 @@ final class CardFinancial implements BaseModel
     public AdditionalAmounts $additionalAmounts;
 
     /**
-     * The pending amount in the minor unit of the transaction's currency. For dollars, for example, this is cents.
+     * The amount in the minor unit of the transaction's currency. For dollars, for example, this is cents.
      */
     #[Required]
     public int $amount;
@@ -184,7 +184,7 @@ final class CardFinancial implements BaseModel
     public ?string $physicalCardID;
 
     /**
-     * The pending amount in the minor unit of the transaction's presentment currency.
+     * The amount in the minor unit of the transaction's presentment currency.
      */
     #[Required('presentment_amount')]
     public int $presentmentAmount;
@@ -438,7 +438,7 @@ final class CardFinancial implements BaseModel
     }
 
     /**
-     * The pending amount in the minor unit of the transaction's currency. For dollars, for example, this is cents.
+     * The amount in the minor unit of the transaction's currency. For dollars, for example, this is cents.
      */
     public function withAmount(int $amount): self
     {
@@ -625,7 +625,7 @@ final class CardFinancial implements BaseModel
     }
 
     /**
-     * The pending amount in the minor unit of the transaction's presentment currency.
+     * The amount in the minor unit of the transaction's presentment currency.
      */
     public function withPresentmentAmount(int $presentmentAmount): self
     {

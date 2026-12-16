@@ -27,19 +27,19 @@ final class ReturnAddress implements BaseModel
     use SdkModel;
 
     /**
-     * The city of the check's destination.
+     * The city of the return address.
      */
     #[Required]
     public string $city;
 
     /**
-     * The street address of the check's destination.
+     * The first line of the return address.
      */
     #[Required]
     public string $line1;
 
     /**
-     * The second line of the address of the check's destination.
+     * The second line of the return address.
      */
     #[Required]
     public ?string $line2;
@@ -57,13 +57,13 @@ final class ReturnAddress implements BaseModel
     public ?string $phone;
 
     /**
-     * The postal code of the check's destination.
+     * The postal code of the return address.
      */
     #[Required('postal_code')]
     public string $postalCode;
 
     /**
-     * The state of the check's destination.
+     * The state of the return address.
      */
     #[Required]
     public string $state;
@@ -130,7 +130,7 @@ final class ReturnAddress implements BaseModel
     }
 
     /**
-     * The city of the check's destination.
+     * The city of the return address.
      */
     public function withCity(string $city): self
     {
@@ -141,7 +141,7 @@ final class ReturnAddress implements BaseModel
     }
 
     /**
-     * The street address of the check's destination.
+     * The first line of the return address.
      */
     public function withLine1(string $line1): self
     {
@@ -152,7 +152,7 @@ final class ReturnAddress implements BaseModel
     }
 
     /**
-     * The second line of the address of the check's destination.
+     * The second line of the return address.
      */
     public function withLine2(?string $line2): self
     {
@@ -185,7 +185,7 @@ final class ReturnAddress implements BaseModel
     }
 
     /**
-     * The postal code of the check's destination.
+     * The postal code of the return address.
      */
     public function withPostalCode(string $postalCode): self
     {
@@ -196,7 +196,7 @@ final class ReturnAddress implements BaseModel
     }
 
     /**
-     * The state of the check's destination.
+     * The state of the return address.
      */
     public function withState(string $state): self
     {

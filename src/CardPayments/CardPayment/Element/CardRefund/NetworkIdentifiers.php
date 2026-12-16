@@ -30,7 +30,7 @@ final class NetworkIdentifiers implements BaseModel
     public string $acquirerBusinessID;
 
     /**
-     * A globally unique identifier for this settlement.
+     * A globally unique identifier for this refund.
      */
     #[Required('acquirer_reference_number')]
     public string $acquirerReferenceNumber;
@@ -108,7 +108,7 @@ final class NetworkIdentifiers implements BaseModel
     }
 
     /**
-     * A globally unique identifier for this settlement.
+     * A globally unique identifier for this refund.
      */
     public function withAcquirerReferenceNumber(
         string $acquirerReferenceNumber

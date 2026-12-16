@@ -6,6 +6,7 @@ namespace Increase\CardPayments\CardPayment\Element;
 
 use Increase\CardPayments\CardPayment\Element\CardFuelConfirmation\Currency;
 use Increase\CardPayments\CardPayment\Element\CardFuelConfirmation\Network;
+use Increase\CardPayments\CardPayment\Element\CardFuelConfirmation\NetworkDetails;
 use Increase\CardPayments\CardPayment\Element\CardFuelConfirmation\NetworkIdentifiers;
 use Increase\CardPayments\CardPayment\Element\CardFuelConfirmation\SchemeFee;
 use Increase\CardPayments\CardPayment\Element\CardFuelConfirmation\Type;
@@ -16,6 +17,7 @@ use Increase\Core\Contracts\BaseModel;
 /**
  * A Card Fuel Confirmation object. This field will be present in the JSON response if and only if `category` is equal to `card_fuel_confirmation`. Card Fuel Confirmations update the amount of a Card Authorization after a fuel pump transaction is completed.
  *
+ * @phpstan-import-type NetworkDetailsShape from \Increase\CardPayments\CardPayment\Element\CardFuelConfirmation\NetworkDetails
  * @phpstan-import-type NetworkIdentifiersShape from \Increase\CardPayments\CardPayment\Element\CardFuelConfirmation\NetworkIdentifiers
  * @phpstan-import-type SchemeFeeShape from \Increase\CardPayments\CardPayment\Element\CardFuelConfirmation\SchemeFee
  *
@@ -24,6 +26,7 @@ use Increase\Core\Contracts\BaseModel;
  *   cardAuthorizationID: string,
  *   currency: Currency|value-of<Currency>,
  *   network: Network|value-of<Network>,
+ *   networkDetails: NetworkDetails|NetworkDetailsShape,
  *   networkIdentifiers: NetworkIdentifiers|NetworkIdentifiersShape,
  *   pendingTransactionID: string|null,
  *   schemeFees: list<SchemeFee|SchemeFeeShape>,
@@ -63,6 +66,12 @@ final class CardFuelConfirmation implements BaseModel
      */
     #[Required(enum: Network::class)]
     public string $network;
+
+    /**
+     * Fields specific to the `network`.
+     */
+    #[Required('network_details')]
+    public NetworkDetails $networkDetails;
 
     /**
      * Network-specific identifiers for a specific request or transaction.
@@ -108,6 +117,7 @@ final class CardFuelConfirmation implements BaseModel
      *   cardAuthorizationID: ...,
      *   currency: ...,
      *   network: ...,
+     *   networkDetails: ...,
      *   networkIdentifiers: ...,
      *   pendingTransactionID: ...,
      *   schemeFees: ...,
@@ -124,6 +134,7 @@ final class CardFuelConfirmation implements BaseModel
      *   ->withCardAuthorizationID(...)
      *   ->withCurrency(...)
      *   ->withNetwork(...)
+     *   ->withNetworkDetails(...)
      *   ->withNetworkIdentifiers(...)
      *   ->withPendingTransactionID(...)
      *   ->withSchemeFees(...)
@@ -143,6 +154,7 @@ final class CardFuelConfirmation implements BaseModel
      *
      * @param Currency|value-of<Currency> $currency
      * @param Network|value-of<Network> $network
+     * @param NetworkDetails|NetworkDetailsShape $networkDetails
      * @param NetworkIdentifiers|NetworkIdentifiersShape $networkIdentifiers
      * @param list<SchemeFee|SchemeFeeShape> $schemeFees
      * @param Type|value-of<Type> $type
@@ -152,6 +164,7 @@ final class CardFuelConfirmation implements BaseModel
         string $cardAuthorizationID,
         Currency|string $currency,
         Network|string $network,
+        NetworkDetails|array $networkDetails,
         NetworkIdentifiers|array $networkIdentifiers,
         ?string $pendingTransactionID,
         array $schemeFees,
@@ -164,6 +177,7 @@ final class CardFuelConfirmation implements BaseModel
         $self['cardAuthorizationID'] = $cardAuthorizationID;
         $self['currency'] = $currency;
         $self['network'] = $network;
+        $self['networkDetails'] = $networkDetails;
         $self['networkIdentifiers'] = $networkIdentifiers;
         $self['pendingTransactionID'] = $pendingTransactionID;
         $self['schemeFees'] = $schemeFees;
@@ -217,6 +231,20 @@ final class CardFuelConfirmation implements BaseModel
     {
         $self = clone $this;
         $self['network'] = $network;
+
+        return $self;
+    }
+
+    /**
+     * Fields specific to the `network`.
+     *
+     * @param NetworkDetails|NetworkDetailsShape $networkDetails
+     */
+    public function withNetworkDetails(
+        NetworkDetails|array $networkDetails
+    ): self {
+        $self = clone $this;
+        $self['networkDetails'] = $networkDetails;
 
         return $self;
     }

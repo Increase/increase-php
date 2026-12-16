@@ -11,6 +11,7 @@ use Increase\CardDisputes\CardDisputeSubmitUserSubmissionParams\Visa\Chargeback\
 use Increase\CardDisputes\CardDisputeSubmitUserSubmissionParams\Visa\Chargeback\ConsumerMerchandiseNotReceived\DeliveryIssue;
 use Increase\CardDisputes\CardDisputeSubmitUserSubmissionParams\Visa\Chargeback\ConsumerMerchandiseNotReceived\MerchantCancellation;
 use Increase\CardDisputes\CardDisputeSubmitUserSubmissionParams\Visa\Chargeback\ConsumerMerchandiseNotReceived\MerchantResolutionAttempted;
+use Increase\CardDisputes\CardDisputeSubmitUserSubmissionParams\Visa\Chargeback\ConsumerMerchandiseNotReceived\NeverDelivered;
 use Increase\CardDisputes\CardDisputeSubmitUserSubmissionParams\Visa\Chargeback\ConsumerMerchandiseNotReceived\NoCancellation;
 use Increase\Core\Attributes\Optional;
 use Increase\Core\Attributes\Required;
@@ -24,6 +25,7 @@ use Increase\Core\Contracts\BaseModel;
  * @phpstan-import-type DelayedShape from \Increase\CardDisputes\CardDisputeSubmitUserSubmissionParams\Visa\Chargeback\ConsumerMerchandiseNotReceived\Delayed
  * @phpstan-import-type DeliveredToWrongLocationShape from \Increase\CardDisputes\CardDisputeSubmitUserSubmissionParams\Visa\Chargeback\ConsumerMerchandiseNotReceived\DeliveredToWrongLocation
  * @phpstan-import-type MerchantCancellationShape from \Increase\CardDisputes\CardDisputeSubmitUserSubmissionParams\Visa\Chargeback\ConsumerMerchandiseNotReceived\MerchantCancellation
+ * @phpstan-import-type NeverDeliveredShape from \Increase\CardDisputes\CardDisputeSubmitUserSubmissionParams\Visa\Chargeback\ConsumerMerchandiseNotReceived\NeverDelivered
  * @phpstan-import-type NoCancellationShape from \Increase\CardDisputes\CardDisputeSubmitUserSubmissionParams\Visa\Chargeback\ConsumerMerchandiseNotReceived\NoCancellation
  *
  * @phpstan-type ConsumerMerchandiseNotReceivedShape = array{
@@ -36,6 +38,7 @@ use Increase\Core\Contracts\BaseModel;
  *   delayed?: null|Delayed|DelayedShape,
  *   deliveredToWrongLocation?: null|DeliveredToWrongLocation|DeliveredToWrongLocationShape,
  *   merchantCancellation?: null|MerchantCancellation|MerchantCancellationShape,
+ *   neverDelivered?: null|NeverDelivered|NeverDeliveredShape,
  *   noCancellation?: null|NoCancellation|NoCancellationShape,
  * }
  */
@@ -108,6 +111,12 @@ final class ConsumerMerchandiseNotReceived implements BaseModel
     public ?MerchantCancellation $merchantCancellation;
 
     /**
+     * Never delivered. Required if and only if `delivery_issue` is `never_delivered`.
+     */
+    #[Optional('never_delivered')]
+    public ?NeverDelivered $neverDelivered;
+
+    /**
      * No cancellation. Required if and only if `cancellation_outcome` is `no_cancellation`.
      */
     #[Optional('no_cancellation')]
@@ -155,6 +164,7 @@ final class ConsumerMerchandiseNotReceived implements BaseModel
      * @param Delayed|DelayedShape|null $delayed
      * @param DeliveredToWrongLocation|DeliveredToWrongLocationShape|null $deliveredToWrongLocation
      * @param MerchantCancellation|MerchantCancellationShape|null $merchantCancellation
+     * @param NeverDelivered|NeverDeliveredShape|null $neverDelivered
      * @param NoCancellation|NoCancellationShape|null $noCancellation
      */
     public static function with(
@@ -167,6 +177,7 @@ final class ConsumerMerchandiseNotReceived implements BaseModel
         Delayed|array|null $delayed = null,
         DeliveredToWrongLocation|array|null $deliveredToWrongLocation = null,
         MerchantCancellation|array|null $merchantCancellation = null,
+        NeverDelivered|array|null $neverDelivered = null,
         NoCancellation|array|null $noCancellation = null,
     ): self {
         $self = new self;
@@ -181,6 +192,7 @@ final class ConsumerMerchandiseNotReceived implements BaseModel
         null !== $delayed && $self['delayed'] = $delayed;
         null !== $deliveredToWrongLocation && $self['deliveredToWrongLocation'] = $deliveredToWrongLocation;
         null !== $merchantCancellation && $self['merchantCancellation'] = $merchantCancellation;
+        null !== $neverDelivered && $self['neverDelivered'] = $neverDelivered;
         null !== $noCancellation && $self['noCancellation'] = $noCancellation;
 
         return $self;
@@ -302,6 +314,20 @@ final class ConsumerMerchandiseNotReceived implements BaseModel
     ): self {
         $self = clone $this;
         $self['merchantCancellation'] = $merchantCancellation;
+
+        return $self;
+    }
+
+    /**
+     * Never delivered. Required if and only if `delivery_issue` is `never_delivered`.
+     *
+     * @param NeverDelivered|NeverDeliveredShape $neverDelivered
+     */
+    public function withNeverDelivered(
+        NeverDelivered|array $neverDelivered
+    ): self {
+        $self = clone $this;
+        $self['neverDelivered'] = $neverDelivered;
 
         return $self;
     }

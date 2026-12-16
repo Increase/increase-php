@@ -7,7 +7,6 @@ namespace Increase\Accounts;
 use Increase\Accounts\Account\Bank;
 use Increase\Accounts\Account\Currency;
 use Increase\Accounts\Account\Funding;
-use Increase\Accounts\Account\Loan;
 use Increase\Accounts\Account\Status;
 use Increase\Accounts\Account\Type;
 use Increase\Core\Attributes\Required;
@@ -16,8 +15,6 @@ use Increase\Core\Contracts\BaseModel;
 
 /**
  * Accounts are your bank accounts with Increase. They store money, receive transfers, and send payments. They earn interest and have depository insurance.
- *
- * @phpstan-import-type LoanShape from \Increase\Accounts\Account\Loan
  *
  * @phpstan-type AccountShape = array{
  *   id: string,
@@ -31,7 +28,6 @@ use Increase\Core\Contracts\BaseModel;
  *   idempotencyKey: string|null,
  *   informationalEntityID: string|null,
  *   interestRate: string,
- *   loan: null|Loan|LoanShape,
  *   name: string,
  *   programID: string,
  *   status: Status|value-of<Status>,
@@ -116,12 +112,6 @@ final class Account implements BaseModel
     public string $interestRate;
 
     /**
-     * The Account's loan-related information, if the Account is a loan account.
-     */
-    #[Required]
-    public ?Loan $loan;
-
-    /**
      * The name you choose for the Account.
      */
     #[Required]
@@ -166,7 +156,6 @@ final class Account implements BaseModel
      *   idempotencyKey: ...,
      *   informationalEntityID: ...,
      *   interestRate: ...,
-     *   loan: ...,
      *   name: ...,
      *   programID: ...,
      *   status: ...,
@@ -189,7 +178,6 @@ final class Account implements BaseModel
      *   ->withIdempotencyKey(...)
      *   ->withInformationalEntityID(...)
      *   ->withInterestRate(...)
-     *   ->withLoan(...)
      *   ->withName(...)
      *   ->withProgramID(...)
      *   ->withStatus(...)
@@ -209,7 +197,6 @@ final class Account implements BaseModel
      * @param Bank|value-of<Bank> $bank
      * @param Currency|value-of<Currency> $currency
      * @param Funding|value-of<Funding> $funding
-     * @param Loan|LoanShape|null $loan
      * @param Status|value-of<Status> $status
      * @param Type|value-of<Type> $type
      */
@@ -225,7 +212,6 @@ final class Account implements BaseModel
         ?string $idempotencyKey,
         ?string $informationalEntityID,
         string $interestRate,
-        Loan|array|null $loan,
         string $name,
         string $programID,
         Status|string $status,
@@ -244,7 +230,6 @@ final class Account implements BaseModel
         $self['idempotencyKey'] = $idempotencyKey;
         $self['informationalEntityID'] = $informationalEntityID;
         $self['interestRate'] = $interestRate;
-        $self['loan'] = $loan;
         $self['name'] = $name;
         $self['programID'] = $programID;
         $self['status'] = $status;
@@ -377,19 +362,6 @@ final class Account implements BaseModel
     {
         $self = clone $this;
         $self['interestRate'] = $interestRate;
-
-        return $self;
-    }
-
-    /**
-     * The Account's loan-related information, if the Account is a loan account.
-     *
-     * @param Loan|LoanShape|null $loan
-     */
-    public function withLoan(Loan|array|null $loan): self
-    {
-        $self = clone $this;
-        $self['loan'] = $loan;
 
         return $self;
     }

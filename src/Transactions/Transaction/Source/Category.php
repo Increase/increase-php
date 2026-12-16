@@ -97,5 +97,9 @@ enum Category: string
 
     case LOAN_DISTRIBUTION = 'loan_distribution';
 
+    case LOAN_DRAW = 'loan_draw';
+
+    case LOAN_PAYMENT = 'loan_payment';
+
     case OTHER = 'other';
 }

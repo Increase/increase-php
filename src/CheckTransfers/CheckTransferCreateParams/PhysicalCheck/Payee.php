@@ -17,7 +17,7 @@ final class Payee implements BaseModel
     use SdkModel;
 
     /**
-     * The contents of the line.
+     * The contents of the line. The content will not wrap.
      */
     #[Required]
     public string $contents;
@@ -56,7 +56,7 @@ final class Payee implements BaseModel
     }
 
     /**
-     * The contents of the line.
+     * The contents of the line. The content will not wrap.
      */
     public function withContents(string $contents): self
     {

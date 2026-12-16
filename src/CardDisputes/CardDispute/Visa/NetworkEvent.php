@@ -67,7 +67,7 @@ final class NetworkEvent implements BaseModel
     use SdkModel;
 
     /**
-     * The files attached to the Visa Card Dispute User Submission.
+     * The files attached to the Visa Card Dispute Network Event.
      *
      * @var list<AttachmentFile> $attachmentFiles
      */
@@ -75,7 +75,7 @@ final class NetworkEvent implements BaseModel
     public array $attachmentFiles;
 
     /**
-     * The category of the user submission. We may add additional possible values for this enum over time; your application should be able to handle such additions gracefully.
+     * The category of the Visa Card Dispute Network Event. We may add additional possible values for this enum over time; your application should be able to handle such additions gracefully.
      *
      * @var value-of<Category> $category
      */
@@ -125,7 +125,7 @@ final class NetworkEvent implements BaseModel
     public ?MerchantPrearbitrationDeclineSubmitted $merchantPrearbitrationDeclineSubmitted;
 
     /**
-     * A Card Dispute Merchant Pre-Arbitration Received Visa Network Event object. This field will be present in the JSON response if and only if `category` is equal to `merchant_prearbitration_received`. Contains the details specific to a merchant prearbitration received Visa Card Dispute Network Event, which represents that the merchant has issued a prearbitration request in the user's favor.
+     * A Card Dispute Merchant Pre-Arbitration Received Visa Network Event object. This field will be present in the JSON response if and only if `category` is equal to `merchant_prearbitration_received`. Contains the details specific to a merchant prearbitration received Visa Card Dispute Network Event, which represents that the merchant has issued a prearbitration request.
      */
     #[Optional('merchant_prearbitration_received', nullable: true)]
     public ?MerchantPrearbitrationReceived $merchantPrearbitrationReceived;
@@ -275,7 +275,7 @@ final class NetworkEvent implements BaseModel
     }
 
     /**
-     * The files attached to the Visa Card Dispute User Submission.
+     * The files attached to the Visa Card Dispute Network Event.
      *
      * @param list<AttachmentFile|AttachmentFileShape> $attachmentFiles
      */
@@ -288,7 +288,7 @@ final class NetworkEvent implements BaseModel
     }
 
     /**
-     * The category of the user submission. We may add additional possible values for this enum over time; your application should be able to handle such additions gracefully.
+     * The category of the Visa Card Dispute Network Event. We may add additional possible values for this enum over time; your application should be able to handle such additions gracefully.
      *
      * @param Category|value-of<Category> $category
      */
@@ -392,7 +392,7 @@ final class NetworkEvent implements BaseModel
     }
 
     /**
-     * A Card Dispute Merchant Pre-Arbitration Received Visa Network Event object. This field will be present in the JSON response if and only if `category` is equal to `merchant_prearbitration_received`. Contains the details specific to a merchant prearbitration received Visa Card Dispute Network Event, which represents that the merchant has issued a prearbitration request in the user's favor.
+     * A Card Dispute Merchant Pre-Arbitration Received Visa Network Event object. This field will be present in the JSON response if and only if `category` is equal to `merchant_prearbitration_received`. Contains the details specific to a merchant prearbitration received Visa Card Dispute Network Event, which represents that the merchant has issued a prearbitration request.
      *
      * @param MerchantPrearbitrationReceived|MerchantPrearbitrationReceivedShape|null $merchantPrearbitrationReceived
      */

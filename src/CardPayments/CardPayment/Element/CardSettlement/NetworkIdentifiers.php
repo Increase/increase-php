@@ -9,7 +9,7 @@ use Increase\Core\Concerns\SdkModel;
 use Increase\Core\Contracts\BaseModel;
 
 /**
- * Network-specific identifiers for this refund.
+ * Network-specific identifiers for this settlement.
  *
  * @phpstan-type NetworkIdentifiersShape = array{
  *   acquirerBusinessID: string,

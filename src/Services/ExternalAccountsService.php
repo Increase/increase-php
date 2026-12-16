@@ -40,7 +40,7 @@ final class ExternalAccountsService implements ExternalAccountsContract
      * Create an External Account
      *
      * @param string $accountNumber the account number for the destination account
-     * @param string $description the name you choose for the Account
+     * @param string $description the description you choose to give the external account
      * @param string $routingNumber the American Bankers' Association (ABA) Routing Transit Number (RTN) for the destination account
      * @param AccountHolder|value-of<AccountHolder> $accountHolder the type of entity that owns the External Account
      * @param Funding|value-of<Funding> $funding The type of the destination account.

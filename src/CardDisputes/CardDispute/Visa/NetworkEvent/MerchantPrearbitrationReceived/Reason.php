@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Increase\CardDisputes\CardDispute\Visa\NetworkEvent\MerchantPrearbitrationReceived;
 
 /**
- * The reason the merchant re-presented the dispute.
+ * The reason the merchant issued a pre-arbitration request.
  */
 enum Reason: string
 {

@@ -19,7 +19,7 @@ final class ThirdParty implements BaseModel
     use SdkModel;
 
     /**
-     * The pay-to name you will print on the check. If provided, this is used for [Positive Pay](/documentation/positive-pay). If this is omitted, Increase will be unable to validate the payer name when the check is deposited.
+     * The pay-to name you will print on the check. If provided, this is used for [Positive Pay](/documentation/positive-pay). If this is omitted, Increase will be unable to validate the payee name when the check is deposited.
      */
     #[Optional('recipient_name')]
     public ?string $recipientName;
@@ -44,7 +44,7 @@ final class ThirdParty implements BaseModel
     }
 
     /**
-     * The pay-to name you will print on the check. If provided, this is used for [Positive Pay](/documentation/positive-pay). If this is omitted, Increase will be unable to validate the payer name when the check is deposited.
+     * The pay-to name you will print on the check. If provided, this is used for [Positive Pay](/documentation/positive-pay). If this is omitted, Increase will be unable to validate the payee name when the check is deposited.
      */
     public function withRecipientName(string $recipientName): self
     {

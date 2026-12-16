@@ -10,7 +10,7 @@ use Increase\Core\Contracts\BaseModel;
 use Increase\RealTimeDecisions\RealTimeDecision\CardAuthenticationChallenge\Result;
 
 /**
- * Fields related to a 3DS authentication attempt.
+ * Fields related to a 3DS authentication challenge.
  *
  * @phpstan-type CardAuthenticationChallengeShape = array{
  *   accountID: string,
@@ -32,7 +32,7 @@ final class CardAuthenticationChallenge implements BaseModel
     public string $accountID;
 
     /**
-     * The identifier of the Card that is being tokenized.
+     * The identifier of the Card that is being authenticated.
      */
     #[Required('card_id')]
     public string $cardID;
@@ -120,7 +120,7 @@ final class CardAuthenticationChallenge implements BaseModel
     }
 
     /**
-     * The identifier of the Card that is being tokenized.
+     * The identifier of the Card that is being authenticated.
      */
     public function withCardID(string $cardID): self
     {

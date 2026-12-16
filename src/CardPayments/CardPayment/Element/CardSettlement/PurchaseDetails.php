@@ -83,7 +83,7 @@ final class PurchaseDetails implements BaseModel
     public ?int $nationalTaxAmount;
 
     /**
-     * The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the local tax assessed.
+     * The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the national tax assessed.
      */
     #[Required('national_tax_currency')]
     public ?string $nationalTaxCurrency;
@@ -279,7 +279,7 @@ final class PurchaseDetails implements BaseModel
     }
 
     /**
-     * The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the local tax assessed.
+     * The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the national tax assessed.
      */
     public function withNationalTaxCurrency(?string $nationalTaxCurrency): self
     {

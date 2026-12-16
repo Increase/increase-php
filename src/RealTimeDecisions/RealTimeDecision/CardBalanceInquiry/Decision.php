@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Increase\RealTimeDecisions\RealTimeDecision\CardBalanceInquiry;
 
 /**
- * Whether or not the authorization was approved.
+ * Whether or not the balance inquiry was approved.
  */
 enum Decision: string
 {

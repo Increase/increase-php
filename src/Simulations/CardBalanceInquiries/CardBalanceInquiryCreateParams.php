@@ -49,7 +49,7 @@ final class CardBalanceInquiryCreateParams implements BaseModel
     public ?int $balance;
 
     /**
-     * The identifier of the Card to be authorized.
+     * The identifier of the Card to make the balance inquiry on.
      */
     #[Optional('card_id')]
     public ?string $cardID;
@@ -63,7 +63,7 @@ final class CardBalanceInquiryCreateParams implements BaseModel
     public ?string $declineReason;
 
     /**
-     * The identifier of the Digital Wallet Token to be authorized.
+     * The identifier of the Digital Wallet Token to make the balance inquiry on.
      */
     #[Optional('digital_wallet_token_id')]
     public ?string $digitalWalletTokenID;
@@ -123,7 +123,7 @@ final class CardBalanceInquiryCreateParams implements BaseModel
     public ?int $networkRiskScore;
 
     /**
-     * The identifier of the Physical Card to be authorized.
+     * The identifier of the Physical Card to make the balance inquiry on.
      */
     #[Optional('physical_card_id')]
     public ?string $physicalCardID;
@@ -197,7 +197,7 @@ final class CardBalanceInquiryCreateParams implements BaseModel
     }
 
     /**
-     * The identifier of the Card to be authorized.
+     * The identifier of the Card to make the balance inquiry on.
      */
     public function withCardID(string $cardID): self
     {
@@ -221,7 +221,7 @@ final class CardBalanceInquiryCreateParams implements BaseModel
     }
 
     /**
-     * The identifier of the Digital Wallet Token to be authorized.
+     * The identifier of the Digital Wallet Token to make the balance inquiry on.
      */
     public function withDigitalWalletTokenID(string $digitalWalletTokenID): self
     {
@@ -334,7 +334,7 @@ final class CardBalanceInquiryCreateParams implements BaseModel
     }
 
     /**
-     * The identifier of the Physical Card to be authorized.
+     * The identifier of the Physical Card to make the balance inquiry on.
      */
     public function withPhysicalCardID(string $physicalCardID): self
     {

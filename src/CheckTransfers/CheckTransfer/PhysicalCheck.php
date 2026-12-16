@@ -77,7 +77,7 @@ final class PhysicalCheck implements BaseModel
     public ?string $note;
 
     /**
-     * The payee of the check. This will be printed in the Pay to the Order Of portion of the check.
+     * Identifies who the check is payable to. Each element represents a line. The lines are printed in the Pay to the Order Of section of the check.
      *
      * @var list<Payee> $payee
      */
@@ -85,7 +85,7 @@ final class PhysicalCheck implements BaseModel
     public array $payee;
 
     /**
-     * The payer of the check. This will be printed on the top-left portion of the check.
+     * Identifies who is paying the check. Each element represents a line. The lines are printed in the top-left corner of the check.
      *
      * @var list<Payer> $payer
      */
@@ -285,7 +285,7 @@ final class PhysicalCheck implements BaseModel
     }
 
     /**
-     * The payee of the check. This will be printed in the Pay to the Order Of portion of the check.
+     * Identifies who the check is payable to. Each element represents a line. The lines are printed in the Pay to the Order Of section of the check.
      *
      * @param list<Payee|PayeeShape> $payee
      */
@@ -298,7 +298,7 @@ final class PhysicalCheck implements BaseModel
     }
 
     /**
-     * The payer of the check. This will be printed on the top-left portion of the check.
+     * Identifies who is paying the check. Each element represents a line. The lines are printed in the top-left corner of the check.
      *
      * @param list<Payer|PayerShape> $payer
      */

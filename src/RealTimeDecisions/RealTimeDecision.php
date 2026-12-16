@@ -60,7 +60,7 @@ final class RealTimeDecision implements BaseModel
     public ?CardAuthentication $cardAuthentication;
 
     /**
-     * Fields related to a 3DS authentication attempt.
+     * Fields related to a 3DS authentication challenge.
      */
     #[Required('card_authentication_challenge')]
     public ?CardAuthenticationChallenge $cardAuthenticationChallenge;
@@ -242,7 +242,7 @@ final class RealTimeDecision implements BaseModel
     }
 
     /**
-     * Fields related to a 3DS authentication attempt.
+     * Fields related to a 3DS authentication challenge.
      *
      * @param CardAuthenticationChallenge|CardAuthenticationChallengeShape|null $cardAuthenticationChallenge
      */

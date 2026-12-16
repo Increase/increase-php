@@ -154,7 +154,7 @@ final class CardSettlement implements BaseModel
     public string $network;
 
     /**
-     * Network-specific identifiers for this refund.
+     * Network-specific identifiers for this settlement.
      */
     #[Required('network_identifiers')]
     public NetworkIdentifiers $networkIdentifiers;
@@ -524,7 +524,7 @@ final class CardSettlement implements BaseModel
     }
 
     /**
-     * Network-specific identifiers for this refund.
+     * Network-specific identifiers for this settlement.
      *
      * @param NetworkIdentifiers|NetworkIdentifiersShape $networkIdentifiers
      */

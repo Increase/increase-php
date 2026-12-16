@@ -41,7 +41,7 @@ final class CardPayment implements BaseModel
     public string $id;
 
     /**
-     * The identifier for the Account the Transaction belongs to.
+     * The identifier for the Account the Card Payment belongs to.
      */
     #[Required('account_id')]
     public string $accountID;
@@ -177,7 +177,7 @@ final class CardPayment implements BaseModel
     }
 
     /**
-     * The identifier for the Account the Transaction belongs to.
+     * The identifier for the Account the Card Payment belongs to.
      */
     public function withAccountID(string $accountID): self
     {

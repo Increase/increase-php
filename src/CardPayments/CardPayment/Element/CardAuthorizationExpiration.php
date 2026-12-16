@@ -41,7 +41,7 @@ final class CardAuthorizationExpiration implements BaseModel
     public string $cardAuthorizationID;
 
     /**
-     * The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the reversal's currency.
+     * The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the authorization expiration's currency.
      *
      * @var value-of<Currency> $currency
      */
@@ -154,7 +154,7 @@ final class CardAuthorizationExpiration implements BaseModel
     }
 
     /**
-     * The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the reversal's currency.
+     * The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the authorization expiration's currency.
      *
      * @param Currency|value-of<Currency> $currency
      */

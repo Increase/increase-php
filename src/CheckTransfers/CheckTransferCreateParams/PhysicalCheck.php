@@ -57,7 +57,7 @@ final class PhysicalCheck implements BaseModel
     public string $memo;
 
     /**
-     * The payee of the check. This will be printed in the Pay to the Order Of portion of the check. This should be an array of up to 4 elements, each of which represents a line of the payee.
+     * Identifies who the check is payable to. Each element represents a line. The lines are printed in the Pay to the Order Of section of the check. Up to 4 lines can be provided.
      *
      * @var list<Payee> $payee
      */
@@ -65,7 +65,7 @@ final class PhysicalCheck implements BaseModel
     public array $payee;
 
     /**
-     * The payer of the check. This will be printed on the top-left portion of the check. This should be an array of up to 4 elements, each of which represents a line of the payer.
+     * Identifies who is paying the check. Each element represents a line. The lines are printed in the top-left corner of the check. Up to 4 lines can be provided.
      *
      * @var list<Payer> $payer
      */
@@ -216,7 +216,7 @@ final class PhysicalCheck implements BaseModel
     }
 
     /**
-     * The payee of the check. This will be printed in the Pay to the Order Of portion of the check. This should be an array of up to 4 elements, each of which represents a line of the payee.
+     * Identifies who the check is payable to. Each element represents a line. The lines are printed in the Pay to the Order Of section of the check. Up to 4 lines can be provided.
      *
      * @param list<Payee|PayeeShape> $payee
      */
@@ -229,7 +229,7 @@ final class PhysicalCheck implements BaseModel
     }
 
     /**
-     * The payer of the check. This will be printed on the top-left portion of the check. This should be an array of up to 4 elements, each of which represents a line of the payer.
+     * Identifies who is paying the check. Each element represents a line. The lines are printed in the top-left corner of the check. Up to 4 lines can be provided.
      *
      * @param list<Payer|PayerShape> $payer
      */

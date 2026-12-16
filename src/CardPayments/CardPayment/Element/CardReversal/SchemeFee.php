@@ -38,7 +38,7 @@ final class SchemeFee implements BaseModel
     public \DateTimeInterface $createdAt;
 
     /**
-     * The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee reimbursement.
+     * The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's currency.
      *
      * @var value-of<Currency> $currency
      */
@@ -150,7 +150,7 @@ final class SchemeFee implements BaseModel
     }
 
     /**
-     * The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee reimbursement.
+     * The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's currency.
      *
      * @param Currency|value-of<Currency> $currency
      */

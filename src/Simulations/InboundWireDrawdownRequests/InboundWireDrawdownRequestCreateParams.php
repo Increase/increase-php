@@ -116,7 +116,7 @@ final class InboundWireDrawdownRequestCreateParams implements BaseModel
     public ?string $debtorAddressLine2;
 
     /**
-     * A free-form address field set by the sender.
+     * A free-form address field set by the sender representing the third line of the debtor's address.
      */
     #[Optional('debtor_address_line3')]
     public ?string $debtorAddressLine3;
@@ -375,7 +375,7 @@ final class InboundWireDrawdownRequestCreateParams implements BaseModel
     }
 
     /**
-     * A free-form address field set by the sender.
+     * A free-form address field set by the sender representing the third line of the debtor's address.
      */
     public function withDebtorAddressLine3(string $debtorAddressLine3): self
     {

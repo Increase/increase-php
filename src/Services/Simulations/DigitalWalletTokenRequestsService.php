@@ -34,7 +34,7 @@ final class DigitalWalletTokenRequestsService implements DigitalWalletTokenReque
      *
      * Simulates a user attempting to add a [Card](#cards) to a digital wallet such as Apple Pay.
      *
-     * @param string $cardID the identifier of the Card to be authorized
+     * @param string $cardID the identifier of the Card to be added to a digital wallet
      * @param RequestOpts|null $requestOptions
      *
      * @throws APIException

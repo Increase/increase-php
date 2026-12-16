@@ -137,7 +137,7 @@ final class WireDrawdownRequest implements BaseModel
     public ?string $endToEndIdentification;
 
     /**
-     * If the recipient fulfills the drawdown request by sending funds, then this will be the identifier of the corresponding Transaction.
+     * If the recipient fulfills the drawdown request by sending funds, then this will be the identifier of the corresponding Inbound Wire Transfer.
      */
     #[Required('fulfillment_inbound_wire_transfer_id')]
     public ?string $fulfillmentInboundWireTransferID;
@@ -478,7 +478,7 @@ final class WireDrawdownRequest implements BaseModel
     }
 
     /**
-     * If the recipient fulfills the drawdown request by sending funds, then this will be the identifier of the corresponding Transaction.
+     * If the recipient fulfills the drawdown request by sending funds, then this will be the identifier of the corresponding Inbound Wire Transfer.
      */
     public function withFulfillmentInboundWireTransferID(
         ?string $fulfillmentInboundWireTransferID

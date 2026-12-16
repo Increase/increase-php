@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.173.0](https://github.com/Increase/increase-php/compare/v0.172.0...v0.173.0) (2026-12-16)
+
+
+### Features
+
+* **api:** api update ([#478](https://github.com/Increase/increase-php/issues/478)) ([c4e7ed2](https://github.com/Increase/increase-php/commit/c4e7ed2fa4f3f2c979db03e33b3532e554e22d55))
+
 ## [0.172.0](https://github.com/Increase/increase-php/compare/v0.171.0...v0.172.0) (2026-12-15)
 
 

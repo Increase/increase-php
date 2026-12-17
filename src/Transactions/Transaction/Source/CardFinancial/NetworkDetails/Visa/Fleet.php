@@ -7,12 +7,15 @@ namespace Increase\Transactions\Transaction\Source\CardFinancial\NetworkDetails\
 use Increase\Core\Attributes\Required;
 use Increase\Core\Concerns\SdkModel;
 use Increase\Core\Contracts\BaseModel;
+use Increase\Transactions\Transaction\Source\CardFinancial\NetworkDetails\Visa\Fleet\NonFuelProductCode;
 
 /**
  * Fleet details reported by the merchant with the authorization request. The quantity and type of fuel are not known until fueling completes and are reported on the Card Fuel Confirmation and Card Settlement.
  *
  * @phpstan-type FleetShape = array{
- *   driverOrVehicleIdentifier: string|null, odometerReading: int|null
+ *   driverOrVehicleIdentifier: string|null,
+ *   nonFuelProductCodes: list<NonFuelProductCode|value-of<NonFuelProductCode>>|null,
+ *   odometerReading: int|null,
  * }
  */
 final class Fleet implements BaseModel
@@ -27,6 +30,14 @@ final class Fleet implements BaseModel
     public ?string $driverOrVehicleIdentifier;
 
     /**
+     * The non-fuel products and services in the purchase, as reported by the merchant.
+     *
+     * @var list<value-of<NonFuelProductCode>>|null $nonFuelProductCodes
+     */
+    #[Required('non_fuel_product_codes', list: NonFuelProductCode::class)]
+    public ?array $nonFuelProductCodes;
+
+    /**
      * The odometer reading entered at the terminal.
      */
     #[Required('odometer_reading')]
@@ -37,13 +48,18 @@ final class Fleet implements BaseModel
      *
      * To enforce required parameters use
      * ```
-     * Fleet::with(driverOrVehicleIdentifier: ..., odometerReading: ...)
+     * Fleet::with(
+     *   driverOrVehicleIdentifier: ..., nonFuelProductCodes: ..., odometerReading: ...
+     * )
      * ```
      *
      * Otherwise ensure the following setters are called
      *
      * ```
-     * (new Fleet)->withDriverOrVehicleIdentifier(...)->withOdometerReading(...)
+     * (new Fleet)
+     *   ->withDriverOrVehicleIdentifier(...)
+     *   ->withNonFuelProductCodes(...)
+     *   ->withOdometerReading(...)
      * ```
      */
     public function __construct()
@@ -55,14 +71,18 @@ final class Fleet implements BaseModel
      * Construct an instance from the required parameters.
      *
      * You must use named parameters to construct any parameters with a default value.
+     *
+     * @param list<NonFuelProductCode|value-of<NonFuelProductCode>>|null $nonFuelProductCodes
      */
     public static function with(
         ?string $driverOrVehicleIdentifier,
-        ?int $odometerReading
+        ?array $nonFuelProductCodes,
+        ?int $odometerReading,
     ): self {
         $self = new self;
 
         $self['driverOrVehicleIdentifier'] = $driverOrVehicleIdentifier;
+        $self['nonFuelProductCodes'] = $nonFuelProductCodes;
         $self['odometerReading'] = $odometerReading;
 
         return $self;
@@ -76,6 +96,19 @@ final class Fleet implements BaseModel
     ): self {
         $self = clone $this;
         $self['driverOrVehicleIdentifier'] = $driverOrVehicleIdentifier;
+
+        return $self;
+    }
+
+    /**
+     * The non-fuel products and services in the purchase, as reported by the merchant.
+     *
+     * @param list<NonFuelProductCode|value-of<NonFuelProductCode>>|null $nonFuelProductCodes
+     */
+    public function withNonFuelProductCodes(?array $nonFuelProductCodes): self
+    {
+        $self = clone $this;
+        $self['nonFuelProductCodes'] = $nonFuelProductCodes;
 
         return $self;
     }

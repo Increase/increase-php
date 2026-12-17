@@ -8,6 +8,7 @@ use Increase\Cards\Card;
 use Increase\Cards\CardCreateParams\AuthorizationControls;
 use Increase\Cards\CardCreateParams\BillingAddress;
 use Increase\Cards\CardCreateParams\CardholderName;
+use Increase\Cards\CardCreateParams\CardProgram;
 use Increase\Cards\CardCreateParams\DigitalWallet;
 use Increase\Cards\CardCreateParams\ReplacementFor;
 use Increase\Cards\CardDetails;
@@ -25,6 +26,7 @@ use Increase\ServiceContracts\CardsContract;
 /**
  * @phpstan-import-type AuthorizationControlsShape from \Increase\Cards\CardCreateParams\AuthorizationControls
  * @phpstan-import-type BillingAddressShape from \Increase\Cards\CardCreateParams\BillingAddress
+ * @phpstan-import-type CardProgramShape from \Increase\Cards\CardCreateParams\CardProgram
  * @phpstan-import-type CardholderNameShape from \Increase\Cards\CardCreateParams\CardholderName
  * @phpstan-import-type DigitalWalletShape from \Increase\Cards\CardCreateParams\DigitalWallet
  * @phpstan-import-type ReplacementForShape from \Increase\Cards\CardCreateParams\ReplacementFor
@@ -58,6 +60,7 @@ final class CardsService implements CardsContract
      * @param string $accountID the Account the card should belong to
      * @param AuthorizationControls|AuthorizationControlsShape $authorizationControls controls that restrict how this card can be used
      * @param BillingAddress|BillingAddressShape $billingAddress The card's billing address. This is used in card authorizations to [validate the address provided by the acquirer](/documentation/address-verification-system-codes-and-overrides). If not provided, the address associated with the account's entity will be used.
+     * @param CardProgram|CardProgramShape $cardProgram details about the specific type of card program being created
      * @param CardholderName|CardholderNameShape $cardholderName The name of the cardholder. Used to respond to Account Name Inquiry requests from acquirers in Card Validations.
      * @param string $description the description you choose to give the card
      * @param DigitalWallet|DigitalWalletShape $digitalWallet The contact information used in the two-factor steps for digital wallet card creation. To add the card to a digital wallet, you may supply an email or phone number with this request. Otherwise, subscribe and then action a Real Time Decision with the category `digital_wallet_token_requested` or `digital_wallet_authentication_requested`.
@@ -71,6 +74,7 @@ final class CardsService implements CardsContract
         string $accountID,
         AuthorizationControls|array|null $authorizationControls = null,
         BillingAddress|array|null $billingAddress = null,
+        CardProgram|array|null $cardProgram = null,
         CardholderName|array|null $cardholderName = null,
         ?string $description = null,
         DigitalWallet|array|null $digitalWallet = null,
@@ -83,6 +87,7 @@ final class CardsService implements CardsContract
                 'accountID' => $accountID,
                 'authorizationControls' => $authorizationControls,
                 'billingAddress' => $billingAddress,
+                'cardProgram' => $cardProgram,
                 'cardholderName' => $cardholderName,
                 'description' => $description,
                 'digitalWallet' => $digitalWallet,

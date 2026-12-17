@@ -7,6 +7,7 @@ namespace Increase\Cards;
 use Increase\Cards\Card\AuthorizationControls;
 use Increase\Cards\Card\BillingAddress;
 use Increase\Cards\Card\CardholderName;
+use Increase\Cards\Card\CardProgram;
 use Increase\Cards\Card\DigitalWallet;
 use Increase\Cards\Card\Renewal;
 use Increase\Cards\Card\ReplacementFor;
@@ -21,6 +22,7 @@ use Increase\Core\Contracts\BaseModel;
  *
  * @phpstan-import-type AuthorizationControlsShape from \Increase\Cards\Card\AuthorizationControls
  * @phpstan-import-type BillingAddressShape from \Increase\Cards\Card\BillingAddress
+ * @phpstan-import-type CardProgramShape from \Increase\Cards\Card\CardProgram
  * @phpstan-import-type CardholderNameShape from \Increase\Cards\Card\CardholderName
  * @phpstan-import-type DigitalWalletShape from \Increase\Cards\Card\DigitalWallet
  * @phpstan-import-type RenewalShape from \Increase\Cards\Card\Renewal
@@ -32,6 +34,7 @@ use Increase\Core\Contracts\BaseModel;
  *   authorizationControls: null|AuthorizationControls|AuthorizationControlsShape,
  *   billingAddress: BillingAddress|BillingAddressShape,
  *   bin: string,
+ *   cardProgram: CardProgram|CardProgramShape,
  *   cardholderName: null|CardholderName|CardholderNameShape,
  *   createdAt: \DateTimeInterface,
  *   description: string|null,
@@ -81,6 +84,12 @@ final class Card implements BaseModel
      */
     #[Required]
     public string $bin;
+
+    /**
+     * Details about the specific type of card program the Card was created with.
+     */
+    #[Required('card_program')]
+    public CardProgram $cardProgram;
 
     /**
      * The name of the cardholder. Used to respond to Account Name Inquiry requests from acquirers in Card Validations.
@@ -177,6 +186,7 @@ final class Card implements BaseModel
      *   authorizationControls: ...,
      *   billingAddress: ...,
      *   bin: ...,
+     *   cardProgram: ...,
      *   cardholderName: ...,
      *   createdAt: ...,
      *   description: ...,
@@ -202,6 +212,7 @@ final class Card implements BaseModel
      *   ->withAuthorizationControls(...)
      *   ->withBillingAddress(...)
      *   ->withBin(...)
+     *   ->withCardProgram(...)
      *   ->withCardholderName(...)
      *   ->withCreatedAt(...)
      *   ->withDescription(...)
@@ -229,6 +240,7 @@ final class Card implements BaseModel
      *
      * @param AuthorizationControls|AuthorizationControlsShape|null $authorizationControls
      * @param BillingAddress|BillingAddressShape $billingAddress
+     * @param CardProgram|CardProgramShape $cardProgram
      * @param CardholderName|CardholderNameShape|null $cardholderName
      * @param DigitalWallet|DigitalWalletShape|null $digitalWallet
      * @param list<Renewal|RenewalShape> $renewals
@@ -242,6 +254,7 @@ final class Card implements BaseModel
         AuthorizationControls|array|null $authorizationControls,
         BillingAddress|array $billingAddress,
         string $bin,
+        CardProgram|array $cardProgram,
         CardholderName|array|null $cardholderName,
         \DateTimeInterface $createdAt,
         ?string $description,
@@ -263,6 +276,7 @@ final class Card implements BaseModel
         $self['authorizationControls'] = $authorizationControls;
         $self['billingAddress'] = $billingAddress;
         $self['bin'] = $bin;
+        $self['cardProgram'] = $cardProgram;
         $self['cardholderName'] = $cardholderName;
         $self['createdAt'] = $createdAt;
         $self['description'] = $description;
@@ -337,6 +351,19 @@ final class Card implements BaseModel
     {
         $self = clone $this;
         $self['bin'] = $bin;
+
+        return $self;
+    }
+
+    /**
+     * Details about the specific type of card program the Card was created with.
+     *
+     * @param CardProgram|CardProgramShape $cardProgram
+     */
+    public function withCardProgram(CardProgram|array $cardProgram): self
+    {
+        $self = clone $this;
+        $self['cardProgram'] = $cardProgram;
 
         return $self;
     }

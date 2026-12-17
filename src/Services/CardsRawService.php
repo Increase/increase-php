@@ -10,6 +10,7 @@ use Increase\Cards\CardCreateParams;
 use Increase\Cards\CardCreateParams\AuthorizationControls;
 use Increase\Cards\CardCreateParams\BillingAddress;
 use Increase\Cards\CardCreateParams\CardholderName;
+use Increase\Cards\CardCreateParams\CardProgram;
 use Increase\Cards\CardCreateParams\DigitalWallet;
 use Increase\Cards\CardCreateParams\ReplacementFor;
 use Increase\Cards\CardDetails;
@@ -31,6 +32,7 @@ use Increase\ServiceContracts\CardsRawContract;
 /**
  * @phpstan-import-type AuthorizationControlsShape from \Increase\Cards\CardCreateParams\AuthorizationControls
  * @phpstan-import-type BillingAddressShape from \Increase\Cards\CardCreateParams\BillingAddress
+ * @phpstan-import-type CardProgramShape from \Increase\Cards\CardCreateParams\CardProgram
  * @phpstan-import-type CardholderNameShape from \Increase\Cards\CardCreateParams\CardholderName
  * @phpstan-import-type DigitalWalletShape from \Increase\Cards\CardCreateParams\DigitalWallet
  * @phpstan-import-type ReplacementForShape from \Increase\Cards\CardCreateParams\ReplacementFor
@@ -58,6 +60,7 @@ final class CardsRawService implements CardsRawContract
      *   accountID: string,
      *   authorizationControls?: AuthorizationControls|AuthorizationControlsShape,
      *   billingAddress?: BillingAddress|BillingAddressShape,
+     *   cardProgram?: CardProgram|CardProgramShape,
      *   cardholderName?: CardholderName|CardholderNameShape,
      *   description?: string,
      *   digitalWallet?: DigitalWallet|DigitalWalletShape,

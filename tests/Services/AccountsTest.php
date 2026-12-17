@@ -46,13 +46,7 @@ final class AccountsTest extends TestCase
             entityID: 'entity_n8y8tnk2p9339ti393yi',
             funding: 'loan',
             informationalEntityID: 'informational_entity_id',
-            loan: [
-                'creditLimit' => 0,
-                'gracePeriodDays' => 0,
-                'maturityDate' => '2019-12-27',
-                'statementDayOfMonth' => 1,
-                'statementPaymentType' => 'balance',
-            ],
+            loan: ['foo' => 'bar'],
             programID: 'program_i2v2os4mwza1oetokh9i',
         );
 

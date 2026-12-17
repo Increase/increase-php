@@ -62,6 +62,7 @@ use Increase\Services\RealTimeDecisionsService;
 use Increase\Services\RealTimePaymentsRequestsForPaymentService;
 use Increase\Services\RealTimePaymentsTransfersService;
 use Increase\Services\RoutingNumbersService;
+use Increase\Services\SecurityAuditLogsService;
 use Increase\Services\SimulationsService;
 use Increase\Services\SupplementalDocumentsService;
 use Increase\Services\SwiftTransfersService;
@@ -337,6 +338,11 @@ class Client extends BaseClient
     /**
      * @api
      */
+    public SecurityAuditLogsService $securityAuditLogs;
+
+    /**
+     * @api
+     */
     public IntrafiAccountEnrollmentsService $intrafiAccountEnrollments;
 
     /**
@@ -482,6 +488,7 @@ class Client extends BaseClient
         $this->events = new EventsService($this);
         $this->eventSubscriptions = new EventSubscriptionsService($this);
         $this->realTimeDecisions = new RealTimeDecisionsService($this);
+        $this->securityAuditLogs = new SecurityAuditLogsService($this);
         $this->intrafiAccountEnrollments = new IntrafiAccountEnrollmentsService($this);
         $this->intrafiBalances = new IntrafiBalancesService($this);
         $this->intrafiExclusions = new IntrafiExclusionsService($this);

@@ -81,6 +81,17 @@ final class CardsTest extends TestCase
                 'state' => 'x',
                 'line2' => 'x',
             ],
+            cardProgram: [
+                'programType' => 'corporate_credit',
+                'commercialChoiceOmni' => ['rate' => '-16699'],
+                'fleet' => [
+                    'prompts' => [['category' => 'generic_identifier']],
+                    'purchaseRestrictions' => [
+                        'allowedCategories' => [['category' => 'gasoline']],
+                        'allowedGasolineGrades' => [['grade' => 'regular']],
+                    ],
+                ],
+            ],
             cardholderName: ['first' => 'x', 'last' => 'x', 'middle' => 'x'],
             description: 'Card for Ian Crease',
             digitalWallet: [

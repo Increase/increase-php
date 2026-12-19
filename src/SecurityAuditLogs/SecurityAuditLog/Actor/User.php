@@ -2,40 +2,40 @@
 
 declare(strict_types=1);
 
-namespace Increase\Accounts\AccountUpdateParams;
+namespace Increase\SecurityAuditLogs\SecurityAuditLog\Actor;
 
 use Increase\Core\Attributes\Required;
 use Increase\Core\Concerns\SdkModel;
 use Increase\Core\Contracts\BaseModel;
 
 /**
- * The loan details for the account.
+ * Details about the user actor, present if and only if the category is `user`.
  *
- * @phpstan-type LoanShape = array{creditLimit: int}
+ * @phpstan-type UserShape = array{email: string}
  */
-final class Loan implements BaseModel
+final class User implements BaseModel
 {
-    /** @use SdkModel<LoanShape> */
+    /** @use SdkModel<UserShape> */
     use SdkModel;
 
     /**
-     * The maximum amount of money that can be drawn from the Account.
+     * The email address of the user.
      */
-    #[Required('credit_limit')]
-    public int $creditLimit;
+    #[Required]
+    public string $email;
 
     /**
-     * `new Loan()` is missing required properties by the API.
+     * `new User()` is missing required properties by the API.
      *
      * To enforce required parameters use
      * ```
-     * Loan::with(creditLimit: ...)
+     * User::with(email: ...)
      * ```
      *
      * Otherwise ensure the following setters are called
      *
      * ```
-     * (new Loan)->withCreditLimit(...)
+     * (new User)->withEmail(...)
      * ```
      */
     public function __construct()
@@ -48,22 +48,22 @@ final class Loan implements BaseModel
      *
      * You must use named parameters to construct any parameters with a default value.
      */
-    public static function with(int $creditLimit): self
+    public static function with(string $email): self
     {
         $self = new self;
 
-        $self['creditLimit'] = $creditLimit;
+        $self['email'] = $email;
 
         return $self;
     }
 
     /**
-     * The maximum amount of money that can be drawn from the Account.
+     * The email address of the user.
      */
-    public function withCreditLimit(int $creditLimit): self
+    public function withEmail(string $email): self
     {
         $self = clone $this;
-        $self['creditLimit'] = $creditLimit;
+        $self['email'] = $email;
 
         return $self;
     }

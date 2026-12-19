@@ -13,7 +13,7 @@ use Increase\Entities\Entity\Corporation\LegalIdentifier\Category;
  * The legal identifier of the corporation, like an Employer Identification Number (EIN).
  *
  * @phpstan-type LegalIdentifierShape = array{
- *   category: Category|value-of<Category>, value: string
+ *   category: Category|value-of<Category>, issuedOn: string|null, value: string
  * }
  */
 final class LegalIdentifier implements BaseModel
@@ -30,6 +30,12 @@ final class LegalIdentifier implements BaseModel
     public string $category;
 
     /**
+     * The date the legal identifier was issued.
+     */
+    #[Required('issued_on')]
+    public ?string $issuedOn;
+
+    /**
      * The legal identifier itself.
      */
     #[Required]
@@ -40,13 +46,13 @@ final class LegalIdentifier implements BaseModel
      *
      * To enforce required parameters use
      * ```
-     * LegalIdentifier::with(category: ..., value: ...)
+     * LegalIdentifier::with(category: ..., issuedOn: ..., value: ...)
      * ```
      *
      * Otherwise ensure the following setters are called
      *
      * ```
-     * (new LegalIdentifier)->withCategory(...)->withValue(...)
+     * (new LegalIdentifier)->withCategory(...)->withIssuedOn(...)->withValue(...)
      * ```
      */
     public function __construct()
@@ -61,11 +67,15 @@ final class LegalIdentifier implements BaseModel
      *
      * @param Category|value-of<Category> $category
      */
-    public static function with(Category|string $category, string $value): self
-    {
+    public static function with(
+        Category|string $category,
+        ?string $issuedOn,
+        string $value
+    ): self {
         $self = new self;
 
         $self['category'] = $category;
+        $self['issuedOn'] = $issuedOn;
         $self['value'] = $value;
 
         return $self;
@@ -80,6 +90,17 @@ final class LegalIdentifier implements BaseModel
     {
         $self = clone $this;
         $self['category'] = $category;
+
+        return $self;
+    }
+
+    /**
+     * The date the legal identifier was issued.
+     */
+    public function withIssuedOn(?string $issuedOn): self
+    {
+        $self = clone $this;
+        $self['issuedOn'] = $issuedOn;
 
         return $self;
     }

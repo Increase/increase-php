@@ -7,6 +7,7 @@ namespace Increase\Cards;
 use Increase\Cards\CardCreateParams\AuthorizationControls;
 use Increase\Cards\CardCreateParams\BillingAddress;
 use Increase\Cards\CardCreateParams\CardholderName;
+use Increase\Cards\CardCreateParams\CardProgram;
 use Increase\Cards\CardCreateParams\DigitalWallet;
 use Increase\Cards\CardCreateParams\ReplacementFor;
 use Increase\Core\Attributes\Optional;
@@ -22,6 +23,7 @@ use Increase\Core\Contracts\BaseModel;
  *
  * @phpstan-import-type AuthorizationControlsShape from \Increase\Cards\CardCreateParams\AuthorizationControls
  * @phpstan-import-type BillingAddressShape from \Increase\Cards\CardCreateParams\BillingAddress
+ * @phpstan-import-type CardProgramShape from \Increase\Cards\CardCreateParams\CardProgram
  * @phpstan-import-type CardholderNameShape from \Increase\Cards\CardCreateParams\CardholderName
  * @phpstan-import-type DigitalWalletShape from \Increase\Cards\CardCreateParams\DigitalWallet
  * @phpstan-import-type ReplacementForShape from \Increase\Cards\CardCreateParams\ReplacementFor
@@ -30,6 +32,7 @@ use Increase\Core\Contracts\BaseModel;
  *   accountID: string,
  *   authorizationControls?: null|AuthorizationControls|AuthorizationControlsShape,
  *   billingAddress?: null|BillingAddress|BillingAddressShape,
+ *   cardProgram?: null|CardProgram|CardProgramShape,
  *   cardholderName?: null|CardholderName|CardholderNameShape,
  *   description?: string|null,
  *   digitalWallet?: null|DigitalWallet|DigitalWalletShape,
@@ -60,6 +63,12 @@ final class CardCreateParams implements BaseModel
      */
     #[Optional('billing_address')]
     public ?BillingAddress $billingAddress;
+
+    /**
+     * Details about the specific type of card program being created.
+     */
+    #[Optional('card_program')]
+    public ?CardProgram $cardProgram;
 
     /**
      * The name of the cardholder. Used to respond to Account Name Inquiry requests from acquirers in Card Validations.
@@ -117,6 +126,7 @@ final class CardCreateParams implements BaseModel
      *
      * @param AuthorizationControls|AuthorizationControlsShape|null $authorizationControls
      * @param BillingAddress|BillingAddressShape|null $billingAddress
+     * @param CardProgram|CardProgramShape|null $cardProgram
      * @param CardholderName|CardholderNameShape|null $cardholderName
      * @param DigitalWallet|DigitalWalletShape|null $digitalWallet
      * @param ReplacementFor|ReplacementForShape|null $replacementFor
@@ -125,6 +135,7 @@ final class CardCreateParams implements BaseModel
         string $accountID,
         AuthorizationControls|array|null $authorizationControls = null,
         BillingAddress|array|null $billingAddress = null,
+        CardProgram|array|null $cardProgram = null,
         CardholderName|array|null $cardholderName = null,
         ?string $description = null,
         DigitalWallet|array|null $digitalWallet = null,
@@ -137,6 +148,7 @@ final class CardCreateParams implements BaseModel
 
         null !== $authorizationControls && $self['authorizationControls'] = $authorizationControls;
         null !== $billingAddress && $self['billingAddress'] = $billingAddress;
+        null !== $cardProgram && $self['cardProgram'] = $cardProgram;
         null !== $cardholderName && $self['cardholderName'] = $cardholderName;
         null !== $description && $self['description'] = $description;
         null !== $digitalWallet && $self['digitalWallet'] = $digitalWallet;
@@ -181,6 +193,19 @@ final class CardCreateParams implements BaseModel
     ): self {
         $self = clone $this;
         $self['billingAddress'] = $billingAddress;
+
+        return $self;
+    }
+
+    /**
+     * Details about the specific type of card program being created.
+     *
+     * @param CardProgram|CardProgramShape $cardProgram
+     */
+    public function withCardProgram(CardProgram|array $cardProgram): self
+    {
+        $self = clone $this;
+        $self['cardProgram'] = $cardProgram;
 
         return $self;
     }

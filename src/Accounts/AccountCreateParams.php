@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Increase\Accounts;
 
 use Increase\Accounts\AccountCreateParams\Funding;
-use Increase\Accounts\AccountCreateParams\Loan;
 use Increase\Core\Attributes\Optional;
 use Increase\Core\Attributes\Required;
 use Increase\Core\Concerns\SdkModel;
@@ -17,14 +16,12 @@ use Increase\Core\Contracts\BaseModel;
  *
  * @see Increase\Services\AccountsService::create()
  *
- * @phpstan-import-type LoanShape from \Increase\Accounts\AccountCreateParams\Loan
- *
  * @phpstan-type AccountCreateParamsShape = array{
  *   name: string,
  *   entityID?: string|null,
  *   funding?: null|Funding|value-of<Funding>,
  *   informationalEntityID?: string|null,
- *   loan?: null|Loan|LoanShape,
+ *   loan?: array<string,mixed>|null,
  *   programID?: string|null,
  * }
  */
@@ -61,10 +58,12 @@ final class AccountCreateParams implements BaseModel
     public ?string $informationalEntityID;
 
     /**
-     * The loan details for the account.
+     * The Loan that will fund the Account. Required if `funding` is `loan`.
+     *
+     * @var array<string,mixed>|null $loan
      */
-    #[Optional]
-    public ?Loan $loan;
+    #[Optional(map: 'mixed')]
+    public ?array $loan;
 
     /**
      * The identifier for the Program that this Account falls under. Required if your Group operates more than one Program. List your [Programs](#programs) to find their identifiers.
@@ -97,14 +96,14 @@ final class AccountCreateParams implements BaseModel
      * You must use named parameters to construct any parameters with a default value.
      *
      * @param Funding|value-of<Funding>|null $funding
-     * @param Loan|LoanShape|null $loan
+     * @param array<string,mixed>|null $loan
      */
     public static function with(
         string $name,
         ?string $entityID = null,
         Funding|string|null $funding = null,
         ?string $informationalEntityID = null,
-        Loan|array|null $loan = null,
+        ?array $loan = null,
         ?string $programID = null,
     ): self {
         $self = new self;
@@ -168,11 +167,11 @@ final class AccountCreateParams implements BaseModel
     }
 
     /**
-     * The loan details for the account.
+     * The Loan that will fund the Account. Required if `funding` is `loan`.
      *
-     * @param Loan|LoanShape $loan
+     * @param array<string,mixed> $loan
      */
-    public function withLoan(Loan|array $loan): self
+    public function withLoan(array $loan): self
     {
         $self = clone $this;
         $self['loan'] = $loan;

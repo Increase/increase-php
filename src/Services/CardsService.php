@@ -297,7 +297,31 @@ final class CardsService implements CardsContract
     /**
      * @api
      *
-     * Update a Card's PIN
+     * Set a Card's PIN from a PIN that was encrypted in your end user's browser, so that the plaintext PIN never passes through your systems. Use the [Card PIN encryption library](/documentation/card-pin-encryption) to produce the `encrypted_pin`, passing it the identifier of this Card. Each `encrypted_pin` can only be submitted once, can only be used with the Card it was encrypted for, and expires 15 minutes after it is created. This returns the Card rather than its details, so that the PIN is not sent back to you.
+     *
+     * @param string $cardID the identifier of the Card to update the PIN for
+     * @param string $encryptedPin The PIN, encrypted in your end user's browser with the Card PIN encryption library for this Card. Treat this as an opaque string.
+     * @param RequestOpts|null $requestOptions
+     *
+     * @throws APIException
+     */
+    public function updateEncryptedPin(
+        string $cardID,
+        string $encryptedPin,
+        RequestOptions|array|null $requestOptions = null,
+    ): Card {
+        $params = Util::removeNulls(['encryptedPin' => $encryptedPin]);
+
+        // @phpstan-ignore-next-line argument.type
+        $response = $this->raw->updateEncryptedPin($cardID, params: $params, requestOptions: $requestOptions);
+
+        return $response->parse();
+    }
+
+    /**
+     * @api
+     *
+     * This endpoint is deprecated. Use [Update a Card's PIN from an encrypted PIN](/documentation/api/cards#update-a-card-s-pin-from-an-encrypted-pin) instead, which accepts a PIN encrypted in your end user's browser with the [Card PIN encryption library](/documentation/card-pin-encryption), so the plaintext PIN never passes through your systems.
      *
      * @param string $cardID the identifier of the Card to update the PIN for
      * @param string $pin the 4-digit PIN for the card, for use with ATMs

@@ -19,6 +19,7 @@ use Increase\Cards\CardIframeURL;
 use Increase\Cards\CardListParams;
 use Increase\Cards\CardListParams\CreatedAt;
 use Increase\Cards\CardListParams\Status;
+use Increase\Cards\CardUpdateEncryptedPinParams;
 use Increase\Cards\CardUpdateParams;
 use Increase\Cards\CardUpdatePinParams;
 use Increase\Client;
@@ -314,7 +315,40 @@ final class CardsRawService implements CardsRawContract
     /**
      * @api
      *
-     * Update a Card's PIN
+     * Set a Card's PIN from a PIN that was encrypted in your end user's browser, so that the plaintext PIN never passes through your systems. Use the [Card PIN encryption library](/documentation/card-pin-encryption) to produce the `encrypted_pin`, passing it the identifier of this Card. Each `encrypted_pin` can only be submitted once, can only be used with the Card it was encrypted for, and expires 15 minutes after it is created. This returns the Card rather than its details, so that the PIN is not sent back to you.
+     *
+     * @param string $cardID the identifier of the Card to update the PIN for
+     * @param array{encryptedPin: string}|CardUpdateEncryptedPinParams $params
+     * @param RequestOpts|null $requestOptions
+     *
+     * @return BaseResponse<Card>
+     *
+     * @throws APIException
+     */
+    public function updateEncryptedPin(
+        string $cardID,
+        array|CardUpdateEncryptedPinParams $params,
+        RequestOptions|array|null $requestOptions = null,
+    ): BaseResponse {
+        [$parsed, $options] = CardUpdateEncryptedPinParams::parseRequest(
+            $params,
+            $requestOptions,
+        );
+
+        // @phpstan-ignore-next-line return.type
+        return $this->client->request(
+            method: 'post',
+            path: ['cards/%1$s/update_encrypted_pin', $cardID],
+            body: (object) $parsed,
+            options: $options,
+            convert: Card::class,
+        );
+    }
+
+    /**
+     * @api
+     *
+     * This endpoint is deprecated. Use [Update a Card's PIN from an encrypted PIN](/documentation/api/cards#update-a-card-s-pin-from-an-encrypted-pin) instead, which accepts a PIN encrypted in your end user's browser with the [Card PIN encryption library](/documentation/card-pin-encryption), so the plaintext PIN never passes through your systems.
      *
      * @param string $cardID the identifier of the Card to update the PIN for
      * @param array{pin: string}|CardUpdatePinParams $params

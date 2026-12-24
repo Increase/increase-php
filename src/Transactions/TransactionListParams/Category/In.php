@@ -90,6 +90,8 @@ enum In: string
 
     case SEPA_INSTANT_TRANSFER_ACCEPTANCE = 'sepa_instant_transfer_acceptance';
 
+    case UK_FASTER_PAYMENT_SYSTEM_TRANSFER_RETURN = 'uk_faster_payment_system_transfer_return';
+
     case LOAN_PURCHASE = 'loan_purchase';
 
     case LOAN_DISTRIBUTION = 'loan_distribution';

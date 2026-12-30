@@ -11,6 +11,7 @@ use Increase\Cards\CardDetails;
 use Increase\Cards\CardDetailsToken;
 use Increase\Cards\CardIframeURL;
 use Increase\Cards\CardListParams;
+use Increase\Cards\CardUpdateEncryptedPinParams;
 use Increase\Cards\CardUpdateParams;
 use Increase\Cards\CardUpdatePinParams;
 use Increase\Core\Contracts\BaseResponse;
@@ -145,6 +146,23 @@ interface CardsRawContract
     public function renew(
         string $cardID,
         RequestOptions|array|null $requestOptions = null
+    ): BaseResponse;
+
+    /**
+     * @api
+     *
+     * @param string $cardID the identifier of the Card to update the PIN for
+     * @param array<string,mixed>|CardUpdateEncryptedPinParams $params
+     * @param RequestOpts|null $requestOptions
+     *
+     * @return BaseResponse<Card>
+     *
+     * @throws APIException
+     */
+    public function updateEncryptedPin(
+        string $cardID,
+        array|CardUpdateEncryptedPinParams $params,
+        RequestOptions|array|null $requestOptions = null,
     ): BaseResponse;
 
     /**

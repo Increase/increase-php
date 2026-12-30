@@ -43,6 +43,7 @@ use Increase\Services\Simulations\PendingTransactionsService;
 use Increase\Services\Simulations\PhysicalCardsService;
 use Increase\Services\Simulations\ProgramsService;
 use Increase\Services\Simulations\RealTimePaymentsTransfersService;
+use Increase\Services\Simulations\SecurityAuditLogsService;
 use Increase\Services\Simulations\WireDrawdownRequestsService;
 use Increase\Services\Simulations\WireTransfersService;
 
@@ -246,6 +247,11 @@ final class SimulationsService implements SimulationsContract
     /**
      * @api
      */
+    public SecurityAuditLogsService $securityAuditLogs;
+
+    /**
+     * @api
+     */
     public CardTokensService $cardTokens;
 
     /**
@@ -292,6 +298,7 @@ final class SimulationsService implements SimulationsContract
         $this->programs = new ProgramsService($client);
         $this->accountStatements = new AccountStatementsService($client);
         $this->exports = new ExportsService($client);
+        $this->securityAuditLogs = new SecurityAuditLogsService($client);
         $this->cardTokens = new CardTokensService($client);
     }
 }

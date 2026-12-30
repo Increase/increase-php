@@ -7,6 +7,7 @@ namespace Increase\Accounts;
 use Increase\Accounts\Account\Bank;
 use Increase\Accounts\Account\Currency;
 use Increase\Accounts\Account\Funding;
+use Increase\Accounts\Account\Restrictions;
 use Increase\Accounts\Account\Status;
 use Increase\Accounts\Account\Type;
 use Increase\Core\Attributes\Required;
@@ -15,6 +16,8 @@ use Increase\Core\Contracts\BaseModel;
 
 /**
  * Accounts are your bank accounts with Increase. They store money, receive transfers, and send payments. They earn interest and have depository insurance.
+ *
+ * @phpstan-import-type RestrictionsShape from \Increase\Accounts\Account\Restrictions
  *
  * @phpstan-type AccountShape = array{
  *   id: string,
@@ -30,6 +33,7 @@ use Increase\Core\Contracts\BaseModel;
  *   interestRate: string,
  *   name: string,
  *   programID: string,
+ *   restrictions: null|Restrictions|RestrictionsShape,
  *   status: Status|value-of<Status>,
  *   type: Type|value-of<Type>,
  * }
@@ -124,6 +128,12 @@ final class Account implements BaseModel
     public string $programID;
 
     /**
+     * Restrictions on money movement for the Account.
+     */
+    #[Required]
+    public ?Restrictions $restrictions;
+
+    /**
      * The status of the Account.
      *
      * @var value-of<Status> $status
@@ -158,6 +168,7 @@ final class Account implements BaseModel
      *   interestRate: ...,
      *   name: ...,
      *   programID: ...,
+     *   restrictions: ...,
      *   status: ...,
      *   type: ...,
      * )
@@ -180,6 +191,7 @@ final class Account implements BaseModel
      *   ->withInterestRate(...)
      *   ->withName(...)
      *   ->withProgramID(...)
+     *   ->withRestrictions(...)
      *   ->withStatus(...)
      *   ->withType(...)
      * ```
@@ -197,6 +209,7 @@ final class Account implements BaseModel
      * @param Bank|value-of<Bank> $bank
      * @param Currency|value-of<Currency> $currency
      * @param Funding|value-of<Funding> $funding
+     * @param Restrictions|RestrictionsShape|null $restrictions
      * @param Status|value-of<Status> $status
      * @param Type|value-of<Type> $type
      */
@@ -214,6 +227,7 @@ final class Account implements BaseModel
         string $interestRate,
         string $name,
         string $programID,
+        Restrictions|array|null $restrictions,
         Status|string $status,
         Type|string $type,
     ): self {
@@ -232,6 +246,7 @@ final class Account implements BaseModel
         $self['interestRate'] = $interestRate;
         $self['name'] = $name;
         $self['programID'] = $programID;
+        $self['restrictions'] = $restrictions;
         $self['status'] = $status;
         $self['type'] = $type;
 
@@ -384,6 +399,20 @@ final class Account implements BaseModel
     {
         $self = clone $this;
         $self['programID'] = $programID;
+
+        return $self;
+    }
+
+    /**
+     * Restrictions on money movement for the Account.
+     *
+     * @param Restrictions|RestrictionsShape|null $restrictions
+     */
+    public function withRestrictions(
+        Restrictions|array|null $restrictions
+    ): self {
+        $self = clone $this;
+        $self['restrictions'] = $restrictions;
 
         return $self;
     }

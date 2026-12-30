@@ -57,7 +57,7 @@ final class CardDisputeCreateParams implements BaseModel
     public ?int $amount;
 
     /**
-     * The files to be attached to the initial dispute submission. Can only be provided along with the network-specific details.
+     * The files to be attached to the initial dispute submission. Up to 10 files can be provided. Can only be provided along with the network-specific details.
      *
      * @var list<AttachmentFile>|null $attachmentFiles
      */
@@ -162,7 +162,7 @@ final class CardDisputeCreateParams implements BaseModel
     }
 
     /**
-     * The files to be attached to the initial dispute submission. Can only be provided along with the network-specific details.
+     * The files to be attached to the initial dispute submission. Up to 10 files can be provided. Can only be provided along with the network-specific details.
      *
      * @param list<AttachmentFile|AttachmentFileShape> $attachmentFiles
      */

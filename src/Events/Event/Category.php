@@ -53,19 +53,27 @@ enum Category: string
 
     case CARD_UPDATED = 'card.updated';
 
+    case CARD_DISPUTE_CREATED = 'card_dispute.created';
+
+    case CARD_DISPUTE_UPDATED = 'card_dispute.updated';
+
     case CARD_PAYMENT_CREATED = 'card_payment.created';
 
     case CARD_PAYMENT_UPDATED = 'card_payment.updated';
-
-    case CARD_PURCHASE_SUPPLEMENT_CREATED = 'card_purchase_supplement.created';
 
     case CARD_PROFILE_CREATED = 'card_profile.created';
 
     case CARD_PROFILE_UPDATED = 'card_profile.updated';
 
-    case CARD_DISPUTE_CREATED = 'card_dispute.created';
+    case CARD_PURCHASE_SUPPLEMENT_CREATED = 'card_purchase_supplement.created';
 
-    case CARD_DISPUTE_UPDATED = 'card_dispute.updated';
+    case CARD_PUSH_TRANSFER_CREATED = 'card_push_transfer.created';
+
+    case CARD_PUSH_TRANSFER_UPDATED = 'card_push_transfer.updated';
+
+    case CARD_VALIDATION_CREATED = 'card_validation.created';
+
+    case CARD_VALIDATION_UPDATED = 'card_validation.updated';
 
     case CHECK_DEPOSIT_CREATED = 'check_deposit.created';
 
@@ -74,6 +82,10 @@ enum Category: string
     case CHECK_TRANSFER_CREATED = 'check_transfer.created';
 
     case CHECK_TRANSFER_UPDATED = 'check_transfer.updated';
+
+    case CHECKBOOK_CREATED = 'checkbook.created';
+
+    case CHECKBOOK_UPDATED = 'checkbook.updated';
 
     case DECLINED_TRANSACTION_CREATED = 'declined_transaction.created';
 
@@ -109,9 +121,9 @@ enum Category: string
 
     case FILE_CREATED = 'file.created';
 
-    case GROUP_UPDATED = 'group.updated';
-
     case GROUP_HEARTBEAT = 'group.heartbeat';
+
+    case GROUP_UPDATED = 'group.updated';
 
     case INBOUND_ACH_TRANSFER_CREATED = 'inbound_ach_transfer.created';
 
@@ -197,14 +209,6 @@ enum Category: string
 
     case OAUTH_CONNECTION_DEACTIVATED = 'oauth_connection.deactivated';
 
-    case CARD_PUSH_TRANSFER_CREATED = 'card_push_transfer.created';
-
-    case CARD_PUSH_TRANSFER_UPDATED = 'card_push_transfer.updated';
-
-    case CARD_VALIDATION_CREATED = 'card_validation.created';
-
-    case CARD_VALIDATION_UPDATED = 'card_validation.updated';
-
     case PENDING_TRANSACTION_CREATED = 'pending_transaction.created';
 
     case PENDING_TRANSACTION_UPDATED = 'pending_transaction.updated';
@@ -223,10 +227,6 @@ enum Category: string
 
     case PLAID_PROCESSOR_TOKEN_CREATED = 'plaid_processor_token.created';
 
-    case CHECKBOOK_CREATED = 'checkbook.created';
-
-    case CHECKBOOK_UPDATED = 'checkbook.updated';
-
     case PROGRAM_CREATED = 'program.created';
 
     case PROGRAM_UPDATED = 'program.updated';
@@ -235,25 +235,27 @@ enum Category: string
 
     case PROOF_OF_AUTHORIZATION_REQUEST_UPDATED = 'proof_of_authorization_request.updated';
 
+    case REAL_TIME_DECISION_CARD_AUTHENTICATION_CHALLENGE_REQUESTED = 'real_time_decision.card_authentication_challenge_requested';
+
+    case REAL_TIME_DECISION_CARD_AUTHENTICATION_REQUESTED = 'real_time_decision.card_authentication_requested';
+
     case REAL_TIME_DECISION_CARD_AUTHORIZATION_REQUESTED = 'real_time_decision.card_authorization_requested';
 
     case REAL_TIME_DECISION_CARD_BALANCE_INQUIRY_REQUESTED = 'real_time_decision.card_balance_inquiry_requested';
 
-    case REAL_TIME_DECISION_DIGITAL_WALLET_TOKEN_REQUESTED = 'real_time_decision.digital_wallet_token_requested';
-
     case REAL_TIME_DECISION_DIGITAL_WALLET_AUTHENTICATION_REQUESTED = 'real_time_decision.digital_wallet_authentication_requested';
 
-    case REAL_TIME_DECISION_CARD_AUTHENTICATION_REQUESTED = 'real_time_decision.card_authentication_requested';
+    case REAL_TIME_DECISION_DIGITAL_WALLET_TOKEN_REQUESTED = 'real_time_decision.digital_wallet_token_requested';
 
-    case REAL_TIME_DECISION_CARD_AUTHENTICATION_CHALLENGE_REQUESTED = 'real_time_decision.card_authentication_challenge_requested';
+    case REAL_TIME_PAYMENTS_REQUEST_FOR_PAYMENT_CREATED = 'real_time_payments_request_for_payment.created';
+
+    case REAL_TIME_PAYMENTS_REQUEST_FOR_PAYMENT_UPDATED = 'real_time_payments_request_for_payment.updated';
 
     case REAL_TIME_PAYMENTS_TRANSFER_CREATED = 'real_time_payments_transfer.created';
 
     case REAL_TIME_PAYMENTS_TRANSFER_UPDATED = 'real_time_payments_transfer.updated';
 
-    case REAL_TIME_PAYMENTS_REQUEST_FOR_PAYMENT_CREATED = 'real_time_payments_request_for_payment.created';
-
-    case REAL_TIME_PAYMENTS_REQUEST_FOR_PAYMENT_UPDATED = 'real_time_payments_request_for_payment.updated';
+    case SECURITY_AUDIT_LOG_CREATED = 'security_audit_log.created';
 
     case SEPA_INSTANT_TRANSFER_CREATED = 'sepa_instant_transfer.created';
 

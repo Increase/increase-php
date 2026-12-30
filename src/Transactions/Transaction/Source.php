@@ -53,6 +53,7 @@ use Increase\Transactions\Transaction\Source\SepaInstantTransferAcceptance;
 use Increase\Transactions\Transaction\Source\SwiftTransferIntention;
 use Increase\Transactions\Transaction\Source\SwiftTransferReturn;
 use Increase\Transactions\Transaction\Source\UkFasterPaymentSystemTransferAcceptance;
+use Increase\Transactions\Transaction\Source\UkFasterPaymentSystemTransferReturn;
 use Increase\Transactions\Transaction\Source\WireTransferIntention;
 
 /**
@@ -102,6 +103,7 @@ use Increase\Transactions\Transaction\Source\WireTransferIntention;
  * @phpstan-import-type SwiftTransferIntentionShape from \Increase\Transactions\Transaction\Source\SwiftTransferIntention
  * @phpstan-import-type SwiftTransferReturnShape from \Increase\Transactions\Transaction\Source\SwiftTransferReturn
  * @phpstan-import-type UkFasterPaymentSystemTransferAcceptanceShape from \Increase\Transactions\Transaction\Source\UkFasterPaymentSystemTransferAcceptance
+ * @phpstan-import-type UkFasterPaymentSystemTransferReturnShape from \Increase\Transactions\Transaction\Source\UkFasterPaymentSystemTransferReturn
  * @phpstan-import-type WireTransferIntentionShape from \Increase\Transactions\Transaction\Source\WireTransferIntention
  *
  * @phpstan-type SourceShape = array{
@@ -152,6 +154,7 @@ use Increase\Transactions\Transaction\Source\WireTransferIntention;
  *   swiftTransferIntention?: null|SwiftTransferIntention|SwiftTransferIntentionShape,
  *   swiftTransferReturn?: null|SwiftTransferReturn|SwiftTransferReturnShape,
  *   ukFasterPaymentSystemTransferAcceptance?: null|UkFasterPaymentSystemTransferAcceptance|UkFasterPaymentSystemTransferAcceptanceShape,
+ *   ukFasterPaymentSystemTransferReturn?: null|UkFasterPaymentSystemTransferReturn|UkFasterPaymentSystemTransferReturnShape,
  *   wireTransferIntention?: null|WireTransferIntention|WireTransferIntentionShape,
  * }
  */
@@ -452,6 +455,12 @@ final class Source implements BaseModel
     public ?UkFasterPaymentSystemTransferAcceptance $ukFasterPaymentSystemTransferAcceptance;
 
     /**
+     * An UK Faster Payment System Transfer Return object. This field will be present in the JSON response if and only if `category` is equal to `uk_faster_payment_system_transfer_return`. A UK Faster Payment System Transfer Return is created when a UK Faster Payment System Transfer sent from Increase is returned by the recipient's bank after it was accepted.
+     */
+    #[Optional('uk_faster_payment_system_transfer_return', nullable: true)]
+    public ?UkFasterPaymentSystemTransferReturn $ukFasterPaymentSystemTransferReturn;
+
+    /**
      * A Wire Transfer Intention object. This field will be present in the JSON response if and only if `category` is equal to `wire_transfer_intention`. A Wire Transfer initiated via Increase and sent to a different bank.
      */
     #[Optional('wire_transfer_intention', nullable: true)]
@@ -528,6 +537,7 @@ final class Source implements BaseModel
      * @param SwiftTransferIntention|SwiftTransferIntentionShape|null $swiftTransferIntention
      * @param SwiftTransferReturn|SwiftTransferReturnShape|null $swiftTransferReturn
      * @param UkFasterPaymentSystemTransferAcceptance|UkFasterPaymentSystemTransferAcceptanceShape|null $ukFasterPaymentSystemTransferAcceptance
+     * @param UkFasterPaymentSystemTransferReturn|UkFasterPaymentSystemTransferReturnShape|null $ukFasterPaymentSystemTransferReturn
      * @param WireTransferIntention|WireTransferIntentionShape|null $wireTransferIntention
      */
     public static function with(
@@ -578,6 +588,7 @@ final class Source implements BaseModel
         SwiftTransferIntention|array|null $swiftTransferIntention = null,
         SwiftTransferReturn|array|null $swiftTransferReturn = null,
         UkFasterPaymentSystemTransferAcceptance|array|null $ukFasterPaymentSystemTransferAcceptance = null,
+        UkFasterPaymentSystemTransferReturn|array|null $ukFasterPaymentSystemTransferReturn = null,
         WireTransferIntention|array|null $wireTransferIntention = null,
     ): self {
         $self = new self;
@@ -630,6 +641,7 @@ final class Source implements BaseModel
         null !== $swiftTransferIntention && $self['swiftTransferIntention'] = $swiftTransferIntention;
         null !== $swiftTransferReturn && $self['swiftTransferReturn'] = $swiftTransferReturn;
         null !== $ukFasterPaymentSystemTransferAcceptance && $self['ukFasterPaymentSystemTransferAcceptance'] = $ukFasterPaymentSystemTransferAcceptance;
+        null !== $ukFasterPaymentSystemTransferReturn && $self['ukFasterPaymentSystemTransferReturn'] = $ukFasterPaymentSystemTransferReturn;
         null !== $wireTransferIntention && $self['wireTransferIntention'] = $wireTransferIntention;
 
         return $self;
@@ -1282,6 +1294,20 @@ final class Source implements BaseModel
     ): self {
         $self = clone $this;
         $self['ukFasterPaymentSystemTransferAcceptance'] = $ukFasterPaymentSystemTransferAcceptance;
+
+        return $self;
+    }
+
+    /**
+     * An UK Faster Payment System Transfer Return object. This field will be present in the JSON response if and only if `category` is equal to `uk_faster_payment_system_transfer_return`. A UK Faster Payment System Transfer Return is created when a UK Faster Payment System Transfer sent from Increase is returned by the recipient's bank after it was accepted.
+     *
+     * @param UkFasterPaymentSystemTransferReturn|UkFasterPaymentSystemTransferReturnShape|null $ukFasterPaymentSystemTransferReturn
+     */
+    public function withUkFasterPaymentSystemTransferReturn(
+        UkFasterPaymentSystemTransferReturn|array|null $ukFasterPaymentSystemTransferReturn,
+    ): self {
+        $self = clone $this;
+        $self['ukFasterPaymentSystemTransferReturn'] = $ukFasterPaymentSystemTransferReturn;
 
         return $self;
     }

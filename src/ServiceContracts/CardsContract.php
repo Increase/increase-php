@@ -188,6 +188,21 @@ interface CardsContract
      * @api
      *
      * @param string $cardID the identifier of the Card to update the PIN for
+     * @param string $encryptedPin The PIN, encrypted in your end user's browser with the Card PIN encryption library for this Card. Treat this as an opaque string.
+     * @param RequestOpts|null $requestOptions
+     *
+     * @throws APIException
+     */
+    public function updateEncryptedPin(
+        string $cardID,
+        string $encryptedPin,
+        RequestOptions|array|null $requestOptions = null,
+    ): Card;
+
+    /**
+     * @api
+     *
+     * @param string $cardID the identifier of the Card to update the PIN for
      * @param string $pin the 4-digit PIN for the card, for use with ATMs
      * @param RequestOpts|null $requestOptions
      *

@@ -180,6 +180,30 @@ final class CardsTest extends TestCase
     }
 
     #[Test]
+    public function testUpdateEncryptedPin(): void
+    {
+        $result = $this->client->cards->updateEncryptedPin(
+            'card_oubs0hwk5rn6knuecxg2',
+            encryptedPin: 'gV6PRtNPz0DTU0PPQrPnPQ=='
+        );
+
+        // @phpstan-ignore-next-line method.alreadyNarrowedType
+        $this->assertInstanceOf(Card::class, $result);
+    }
+
+    #[Test]
+    public function testUpdateEncryptedPinWithOptionalParams(): void
+    {
+        $result = $this->client->cards->updateEncryptedPin(
+            'card_oubs0hwk5rn6knuecxg2',
+            encryptedPin: 'gV6PRtNPz0DTU0PPQrPnPQ=='
+        );
+
+        // @phpstan-ignore-next-line method.alreadyNarrowedType
+        $this->assertInstanceOf(Card::class, $result);
+    }
+
+    #[Test]
     public function testUpdatePin(): void
     {
         $result = $this->client->cards->updatePin(

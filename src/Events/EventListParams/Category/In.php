@@ -256,6 +256,8 @@ enum In: string
 
     case SEPA_INSTANT_TRANSFER_UPDATED = 'sepa_instant_transfer.updated';
 
+    case SECURITY_AUDIT_LOG_CREATED = 'security_audit_log.created';
+
     case SWIFT_TRANSFER_CREATED = 'swift_transfer.created';
 
     case SWIFT_TRANSFER_UPDATED = 'swift_transfer.updated';

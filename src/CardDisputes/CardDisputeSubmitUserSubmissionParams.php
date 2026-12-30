@@ -50,7 +50,7 @@ final class CardDisputeSubmitUserSubmissionParams implements BaseModel
     public ?int $amount;
 
     /**
-     * The files to be attached to the user submission.
+     * The files to be attached to the user submission. Up to 10 files can be provided.
      *
      * @var list<AttachmentFile>|null $attachmentFiles
      */
@@ -141,7 +141,7 @@ final class CardDisputeSubmitUserSubmissionParams implements BaseModel
     }
 
     /**
-     * The files to be attached to the user submission.
+     * The files to be attached to the user submission. Up to 10 files can be provided.
      *
      * @param list<AttachmentFile|AttachmentFileShape> $attachmentFiles
      */
